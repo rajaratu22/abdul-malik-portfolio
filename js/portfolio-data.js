@@ -55,11 +55,22 @@ window.PORTFOLIO_DATA = {
     subtitle: "Pilihan karya dan eksplorasi yang mencerminkan minat serta proses belajar saya.",
     filters: [
       { label: "Semua Proyek", value: "all" },
+      { label: "Web", value: "web" },
       { label: "IoT", value: "iot" },
       { label: "Robotika", value: "robotics" },
       { label: "Analisis Data", value: "analysis" }
     ],
     items: [
+      {
+        title: "MADURAGO — Pemesanan & Pengantaran",
+        category: "web",
+        image: "assets/images/madurago-logo.png",
+        imageAlt: "Ilustrasi kurir dan identitas MADURAGO",
+        imageFit: "contain",
+        description: "Platform layanan lokal untuk menjelajah katalog, memesan produk, dan memantau pengantaran.",
+        tags: ["PHP", "JavaScript", "MySQL", "GPS", "Leaflet"],
+        detail: "Proyek web layanan lokal dengan katalog dan pencarian produk, keranjang, checkout, akun pemesan, serta dashboard admin dan kurir. Fitur pelacakan menampilkan status pesanan dan lokasi GPS kurir di peta ketika kurir mengaktifkan GPS. Dikembangkan menggunakan PHP, JavaScript, MySQL, dan Leaflet dengan peta OpenStreetMap."
+      },
       {
         title: "Robot MALIK",
         category: "iot",

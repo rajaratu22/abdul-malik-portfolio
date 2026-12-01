@@ -83,7 +83,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <article class="card reveal" data-project-category="${text(item.category)}">
           ${item.images
             ? `<div class="thumb investment-thumb" role="group" aria-label="${text(item.title)}">${item.images.map(image => `<img src="${text(image.src)}" alt="${text(image.alt)}" loading="lazy">`).join("")}</div>`
-            : `<div class="thumb project-thumb project-thumb-${index + 1}"><img src="${text(item.image)}" alt="${text(item.imageAlt)}" loading="lazy"></div>`}
+            : `<div class="thumb project-thumb project-thumb-${index + 1}${item.imageFit === "contain" ? " project-thumb-contain" : ""}"><img src="${text(item.image)}" alt="${text(item.imageAlt)}" loading="lazy"></div>`}
           <h3>${text(item.title)}</h3><p>${text(item.description)}</p>${tags(item.tags)}
           <button class="btn btn-ghost btn-sm" type="button" data-project-detail="${index}">Detail Proyek</button>
         </article>`).join("")}
