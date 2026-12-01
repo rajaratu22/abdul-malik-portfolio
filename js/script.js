@@ -29,11 +29,12 @@ document.addEventListener("DOMContentLoaded", () => {
     <section id="home"><i class="blob b1"></i><i class="blob b2"></i>
       <div class="container hero">
         <div class="hero-copy">
+          <span class="hero-eyebrow reveal">PORTOFOLIO PKL <span aria-hidden="true">/</span> PT ANARGYA NUSA RAYA</span>
           <h1 class="reveal">${text(data.profile.name.split(" ")[0].toUpperCase())} <span class="grad-text">${text(data.profile.name.split(" ").slice(1).join(" ").toUpperCase())}</span></h1>
           <p class="roles reveal">${data.profile.roles.map((role, index) => `${index ? "<i>|</i>" : ""}<span>${text(role)}</span>`).join("")}</p>
           <p class="tag reveal">${text(data.profile.tagline.split(" ").slice(0, -1).join(" "))} <span class="grad-text">${text(data.profile.tagline.split(" ").slice(-1)[0])}</span></p>
           <p class="desc reveal">${text(data.profile.introduction)}</p>
-          <div class="hero-btns"><a class="btn btn-primary" href="#projects"><span aria-hidden="true">🚀</span>Explore My Portfolio <span aria-hidden="true">›</span></a><a class="btn btn-ghost" href="#contact"><span aria-hidden="true">✉</span>Contact Me</a></div>
+          <div class="hero-btns"><a class="btn btn-primary" href="#projects">Lihat Proyek <span aria-hidden="true">↗</span></a><a class="btn btn-ghost" href="#contact">Hubungi Saya</a></div>
         </div>
         <div class="photo-frame reveal"><img src="${text(data.profile.heroImage)}" alt="Foto ${text(data.profile.name)} untuk bagian pembuka"></div>
       </div>
@@ -42,8 +43,8 @@ document.addEventListener("DOMContentLoaded", () => {
     <section id="about"><div class="container about">
       <div class="about-img reveal"><img src="${text(data.profile.aboutImage)}" alt="${text(data.profile.aboutImageAlt)}"></div>
       <div class="about-content reveal">
-        <span class="about-badge"><span aria-hidden="true">✦</span> About Me</span>
-        <h2>ABOUT <span class="grad-text">ME</span></h2>
+        <span class="about-badge"><span aria-hidden="true">✦</span> Tentang Saya</span>
+        <h2>PROFIL <span class="grad-text">SINGKAT</span></h2>
         <p>${text(data.profile.biography)}</p>
         <div class="info">${data.profile.facts.map(fact => `<div><b>${text(fact.label)}</b>${text(fact.value)}</div>`).join("")}</div>
         ${tags(data.profile.tags)}
@@ -51,7 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
     </div></section>
 
     <section id="education"><div class="container">
-      <h2 class="reveal">EDUCATION <span class="grad-text">JOURNEY</span></h2>
+      <h2 class="reveal">RIWAYAT <span class="grad-text">PENDIDIKAN</span></h2>
       <p class="lead reveal">${text(data.education.subtitle)}</p>
       <div class="timeline">${data.education.items.map(item => `
         <div class="tl-item card reveal"><div class="edu-row">
@@ -62,7 +63,7 @@ document.addEventListener("DOMContentLoaded", () => {
     </div></section>
 
     <section id="skills"><div class="container">
-      <h2 class="reveal">SKILLS &amp; <span class="grad-text">EXPERTISE</span></h2>
+      <h2 class="reveal">KEAHLIAN <span class="grad-text">TEKNIS</span></h2>
       <p class="lead reveal">${text(data.skills.subtitle)}</p>
       <div class="grid g2">${data.skills.items.map(item => `
         <article class="card reveal skill-card" style="--skill-accent:${text(item.accent)};--skill-image:url('../${text(item.image)}')">
@@ -72,7 +73,7 @@ document.addEventListener("DOMContentLoaded", () => {
     </div></section>
 
     <section id="projects"><div class="container">
-      <h2 class="reveal">FEATURED <span class="grad-text">PROJECTS</span></h2>
+      <h2 class="reveal">PROYEK <span class="grad-text">PILIHAN</span></h2>
       <p class="lead reveal">${text(data.projects.subtitle)}</p>
       <div class="grid g3">${data.projects.items.map((item, index) => `
         <article class="card reveal">
@@ -89,7 +90,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     <section id="organization"><div class="container org">
       <div class="reveal">
-        <h2>ORGANIZATION &amp; <span class="grad-text">LEADERSHIP</span></h2>
+        <h2>ORGANISASI &amp; <span class="grad-text">KEPEMIMPINAN</span></h2>
         ${tags(data.organization.positions)}
         <h3>${text(data.organization.title)}</h3><p>${text(data.organization.description)}</p>
         <div class="values">${data.organization.values.map(value => `<span>${text(value)}</span>`).join("")}</div>
@@ -100,17 +101,17 @@ document.addEventListener("DOMContentLoaded", () => {
     </div></section>
 
     <section id="interest"><div class="container">
-      <h2 class="reveal">PERSONAL <span class="grad-text">INTEREST</span></h2>
+      <h2 class="reveal">MINAT <span class="grad-text">LAINNYA</span></h2>
       <div class="grid g4 interest-grid" style="margin:30px 0 56px">
         ${data.interests.map(interest => `<article class="card reveal"><div class="ico"><img class="interest-icon" src="${text(interest.image)}" alt="" aria-hidden="true" loading="lazy"></div><h3>${text(interest.title)}</h3></article>`).join("")}
       </div>
-      <h2 class="reveal">Moments</h2><p class="lead reveal">Klik foto untuk memperbesar.</p>
+      <h2 class="reveal">GALERI</h2><p class="lead reveal">Dokumentasi kegiatan dan proses belajar.</p>
       <div class="gallery">${data.gallery.map(photo => `<img src="${text(photo.src)}" alt="${text(photo.alt)}" loading="lazy" tabindex="0">`).join("")}</div>
     </div></section>
 
     <section id="contact"><div class="container contact">
-      <h2 class="reveal">LET'S <span class="grad-text">CONNECT</span></h2>
-      <p class="lead reveal">Hubungi saya untuk kolaborasi atau diskusi.</p>
+      <h2 class="reveal">MARI <span class="grad-text">TERHUBUNG</span></h2>
+      <p class="lead reveal">Saya terbuka untuk berdiskusi mengenai kesempatan PKL dan kolaborasi.</p>
       <div class="grid g3">${data.contacts.map(contact => `
         <a class="card reveal" href="${text(contactHref(contact))}"${contact.type === "email" ? "" : ' target="_blank" rel="noopener noreferrer"'}>
           <div class="ico" aria-hidden="true">${text(contact.icon)}</div>

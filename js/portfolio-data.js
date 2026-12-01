@@ -1,38 +1,37 @@
 // Edit this file to update the portfolio content; script.js renders the page from this data.
 window.PORTFOLIO_DATA = {
   navigation: [
-    { label: "Home", id: "home" },
-    { label: "About Me", id: "about" },
-    { label: "Education", id: "education" },
-    { label: "Skills", id: "skills" },
-    { label: "Projects", id: "projects" },
-    { label: "Organization", id: "organization" },
-    { label: "Contact", id: "contact" }
+    { label: "Beranda", id: "home" },
+    { label: "Profil", id: "about" },
+    { label: "Pendidikan", id: "education" },
+    { label: "Keahlian", id: "skills" },
+    { label: "Proyek", id: "projects" },
+    { label: "Organisasi", id: "organization" },
+    { label: "Kontak", id: "contact" }
   ],
   profile: {
     name: "Abdul Malik",
-    roles: ["Student", "Young Entrepreneur", "Technology Enthusiast"],
-    tagline: "Think Big. Build Smart. Create Opportunities.",
-    introduction: "Mahasiswa, pebisnis muda, dan penggemar teknologi yang memiliki semangat untuk terus belajar, berinovasi, dan membangun peluang.",
+    roles: ["Mahasiswa Teknologi Informasi", "Kandidat PKL", "Web & IoT Enthusiast"],
+    tagline: "Membangun Solusi Digital dengan Teknologi",
+    introduction: "Mahasiswa Teknologi Informasi Universitas Annuqayah yang tertarik pada pengembangan web, IoT, dan robotika. Saat ini saya mempersiapkan diri untuk kesempatan PKL di PT Anargya Nusa Raya.",
     heroImage: "assets/images/hero-portrait.jpg",
     aboutImage: "assets/images/about-portrait.png",
     aboutImageAlt: "Abdul Malik di dalam ruangan berlatar kota",
-    biography: "Saya adalah mahasiswa semester 5 Universitas Annuqayah yang memiliki ketertarikan besar dalam dunia bisnis, teknologi, dan inovasi. Selain menjalani pendidikan, saya juga mengembangkan wawasan kewirausahaan dan membangun peluang usaha. Saya memiliki minat dalam pengembangan website, Internet of Things (IoT), robotika, serta trading dan analisis pasar. Di luar dunia akademik dan bisnis, saya aktif dalam organisasi Persaudaraan Setia Hati Terate (PSHT) sebagai Wakil Sekretaris Ranting Guluk-Guluk. Saya senang mempelajari hal baru, mengembangkan ide kreatif, membangun relasi, dan menciptakan peluang.",
+    biography: "Saya mahasiswa semester 5 Program Studi Teknologi Informasi di Universitas Annuqayah. Minat saya meliputi pengembangan web, Internet of Things (IoT), dan robotika, yang saya eksplorasi melalui proyek-proyek pembelajaran. Saya juga aktif sebagai Wakil Sekretaris PSHT Ranting Guluk-Guluk. Saya siap belajar, berkolaborasi, dan mengembangkan pengalaman profesional melalui kesempatan PKL.",
     facts: [
-      { label: "Nama", value: "Abdul Malik" },
-      { label: "Umur", value: "21 Tahun" },
       { label: "Status", value: "Mahasiswa Semester 5" },
-      { label: "Bidang", value: "Business & Technology" },
-      { label: "Organisasi", value: "PSHT" },
-      { label: "Minat", value: "Entrepreneurship, Programming, IoT, Robotics, Trading" }
+      { label: "Program Studi", value: "Teknologi Informasi" },
+      { label: "Fokus", value: "Web, IoT, dan Robotika" },
+      { label: "Tujuan", value: "Praktik Kerja Lapangan (PKL)" },
+      { label: "Organisasi", value: "Wakil Sekretaris PSHT" }
     ],
-    tags: ["Student", "Young Entrepreneur", "Technology Enthusiast", "Aspiring Web Developer", "Active Organization Member"]
+    tags: ["Teknologi Informasi", "Pengembangan Web", "Internet of Things", "Robotika", "Siap untuk PKL"]
   },
   education: {
-    subtitle: "Perjalanan pendidikan saya saat ini.",
+    subtitle: "Latar belakang pendidikan dan fokus studi saya.",
     items: [
       {
-        title: "Mahasiswa Semester 5",
+        title: "Teknologi Informasi — Semester 5",
         image: "assets/images/formal.jpg",
         imageAlt: "Foto formal Abdul Malik",
         details: [
@@ -44,7 +43,7 @@ window.PORTFOLIO_DATA = {
     ]
   },
   skills: {
-    subtitle: "Bidang yang sedang saya pelajari dan kembangkan.",
+    subtitle: "Area teknologi yang sedang saya pelajari melalui perkuliahan dan proyek.",
     items: [
       { title: "Web Development", icon: "💻", description: "Membangun website dengan fondasi web modern.", image: "assets/images/skill-web-development.jpg", accent: "#f3263b", tags: ["HTML", "CSS", "JavaScript", "PHP", "Website Development"] },
       { title: "IoT Development", icon: "📡", description: "Perangkat yang saling terhubung dan dapat dipantau.", image: "assets/images/skill-iot-development.jpg", accent: "#078aff", tags: ["ESP32", "Arduino", "Internet of Things", "IoT Monitoring"] },
@@ -53,7 +52,7 @@ window.PORTFOLIO_DATA = {
     ]
   },
   projects: {
-    subtitle: "Tiga proyek teknologi yang saya kembangkan.",
+    subtitle: "Proyek pembelajaran dan eksplorasi yang menggambarkan minat teknis saya.",
     items: [
       {
         title: "Robot MALIK",
@@ -72,7 +71,7 @@ window.PORTFOLIO_DATA = {
         detail: "Prototipe sistem atau robot pembersih sungai untuk membantu mengatasi sampah di lingkungan perairan."
       },
       {
-        title: "Investasi Saham & Bitcoin",
+        title: "Analisis Pasar Saham & Aset Digital",
         images: [
           { src: "assets/images/investment-stocks.jpg", alt: "Tampilan terkait saham" },
           { src: "assets/images/investment-bitcoin.jpg", alt: "Tampilan terkait Bitcoin" }
@@ -123,8 +122,8 @@ window.PORTFOLIO_DATA = {
     { type: "instagram", label: "Instagram", value: "4_d_3_k_54p4h", icon: "◎" }
   ],
   footer: {
-    tagline: "Student | Young Entrepreneur | Technology Enthusiast",
-    quote: "Building Business, Exploring Technology, Creating Opportunities.",
+    tagline: "Mahasiswa Teknologi Informasi | Kandidat PKL",
+    quote: "Belajar, membangun, dan memberi dampak melalui teknologi.",
     links: ["about", "skills", "projects", "organization", "contact"]
   }
 };
