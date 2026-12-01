@@ -1,65 +1,206 @@
-/* ===== Data kontak: email, nomor WhatsApp, dan username Instagram dapat diisi di sini ===== */
-const CONTACT = { email:"maliktrader063@gmail.com", whatsapp:"081225964103", instagram:"4_d_3_k_54p4h", linkedin:"", github:"" };
-
 document.addEventListener("DOMContentLoaded", () => {
-  const $ = (s, p = document) => p.querySelector(s), $$ = (s, p = document) => [...p.querySelectorAll(s)];
+  const data = window.PORTFOLIO_DATA;
+  if (!data) throw new Error("Portfolio data failed to load.");
 
-  // 1. Navbar berubah saat digulir + menu aktif
+  const $ = (selector, parent = document) => parent.querySelector(selector);
+  const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
+  const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+  const text = escapeHTML;
+  const tags = items => `<div class="chips">${items.map(item => `<span>${text(item)}</span>`).join("")}</div>`;
+  const externalLink = (url, label, className = "btn btn-ghost btn-sm") => {
+    const safeURL = /^https?:\/\//i.test(url) ? url : "#";
+    return `<a class="${className}" href="${text(safeURL)}" target="_blank" rel="noopener noreferrer">${text(label)}</a>`;
+  };
+
+  document.title = `${data.profile.name} | ${data.profile.roles.join(", ")}`;
+  $('meta[name="description"]').content = data.profile.introduction;
+  $(".logo").innerHTML = `<span>${text(data.profile.name.split(/\s+/).map(part => part[0]).join("").slice(0, 2).toUpperCase())}</span>${text(data.profile.name.toUpperCase())}`;
+  $("#menu").innerHTML = data.navigation.map((item, index) =>
+    `<li><a href="#${text(item.id)}"${index === 0 ? ' class="active"' : ""}>${text(item.label)}</a></li>`
+  ).join("");
+
+  $("#portfolio").innerHTML = `
+    <section id="home"><i class="blob b1"></i><i class="blob b2"></i>
+      <div class="container hero">
+        <div>
+          <h1>${text(data.profile.name.split(" ")[0].toUpperCase())} <span class="grad-text">${text(data.profile.name.split(" ").slice(1).join(" ").toUpperCase())}</span></h1>
+          <p class="roles">${data.profile.roles.map((role, index) => `${index ? "<i>|</i>" : ""}<span>${text(role)}</span>`).join("")}</p>
+          <p class="tag">${text(data.profile.tagline.split(" ").slice(0, -1).join(" "))} <span class="grad-text">${text(data.profile.tagline.split(" ").slice(-1)[0])}</span></p>
+          <p class="desc">${text(data.profile.introduction)}</p>
+          <div class="hero-btns"><a class="btn btn-primary" href="#projects"><span aria-hidden="true">🚀</span>Explore My Portfolio <span aria-hidden="true">›</span></a><a class="btn btn-ghost" href="#contact"><span aria-hidden="true">✉</span>Contact Me</a></div>
+        </div>
+        <div class="photo-frame"><img src="${text(data.profile.heroImage)}" alt="Foto ${text(data.profile.name)} untuk bagian pembuka"></div>
+      </div>
+    </section>
+
+    <section id="about"><div class="container about">
+      <div class="about-img reveal"><img src="${text(data.profile.aboutImage)}" alt="${text(data.profile.aboutImageAlt)}"></div>
+      <div class="about-content reveal">
+        <span class="about-badge"><span aria-hidden="true">✦</span> About Me</span>
+        <h2>ABOUT <span class="grad-text">ME</span></h2>
+        <p>${text(data.profile.biography)}</p>
+        <div class="info">${data.profile.facts.map(fact => `<div><b>${text(fact.label)}</b>${text(fact.value)}</div>`).join("")}</div>
+        ${tags(data.profile.tags)}
+      </div>
+    </div></section>
+
+    <section id="education"><div class="container">
+      <h2 class="reveal">EDUCATION <span class="grad-text">JOURNEY</span></h2>
+      <p class="lead reveal">${text(data.education.subtitle)}</p>
+      <div class="timeline">${data.education.items.map(item => `
+        <div class="tl-item card reveal"><div class="edu-row">
+          <img src="${text(item.image)}" alt="${text(item.imageAlt)}">
+          <div><h3>${text(item.title)}</h3>${item.details.map(detail => `<p><b>${text(detail.label)}:</b> ${text(detail.value)}</p>`).join("")}</div>
+        </div></div>`).join("")}
+      </div>
+    </div></section>
+
+    <section id="skills"><div class="container">
+      <h2 class="reveal">SKILLS &amp; <span class="grad-text">EXPERTISE</span></h2>
+      <p class="lead reveal">${text(data.skills.subtitle)}</p>
+      <div class="grid g2">${data.skills.items.map(item => `
+        <article class="card reveal skill-card" style="--skill-accent:${text(item.accent)};--skill-image:url('../${text(item.image)}')">
+          <div class="ico">${text(item.icon)}</div><h3>${text(item.title)}</h3><p>${text(item.description)}</p>${tags(item.tags)}
+        </article>`).join("")}
+      </div>
+    </div></section>
+
+    <section id="projects"><div class="container">
+      <h2 class="reveal">FEATURED <span class="grad-text">PROJECTS</span></h2>
+      <p class="lead reveal">${text(data.projects.subtitle)}</p>
+      <div class="grid g3">${data.projects.items.map((item, index) => `
+        <article class="card reveal">
+          ${item.images
+            ? `<div class="thumb investment-thumb" role="group" aria-label="${text(item.title)}">${item.images.map(image => `<img src="${text(image.src)}" alt="${text(image.alt)}" loading="lazy">`).join("")}</div>`
+            : `<div class="thumb project-thumb project-thumb-${index + 1}">${text(item.icon || "")}<img src="${text(item.image)}" alt="" loading="lazy"></div>`}
+          <h3>${text(item.title)}</h3><p>${text(item.description)}</p>${tags(item.tags)}
+          ${item.link ? externalLink(item.link.url, item.link.label) : ""}
+          ${item.detail ? `<button class="btn btn-ghost btn-sm" type="button" data-detail-title="${text(item.title)}" data-detail="${text(item.detail)}">Detail Proyek</button>` : ""}
+          ${item.links ? `<div class="project-links">${item.links.map(link => externalLink(link.url, link.label)).join("")}</div>` : ""}
+        </article>`).join("")}
+      </div>
+    </div></section>
+
+    <section id="organization"><div class="container org">
+      <div class="reveal">
+        <h2>ORGANIZATION &amp; <span class="grad-text">LEADERSHIP</span></h2>
+        ${tags(data.organization.positions)}
+        <h3>${text(data.organization.title)}</h3><p>${text(data.organization.description)}</p>
+        <div class="values">${data.organization.values.map(value => `<span>${text(value)}</span>`).join("")}</div>
+      </div>
+      <div class="org-gallery reveal" aria-label="Galeri kegiatan PSHT">
+        ${data.organization.photos.map((photo, index) => `<div class="org-photo ${["org-photo-main", "org-photo-top", "org-photo-bottom"][index] || ""}"><img src="${text(photo.src)}" alt="${text(photo.alt)}" loading="lazy"></div>`).join("")}
+      </div>
+    </div></section>
+
+    <section id="interest"><div class="container">
+      <h2 class="reveal">PERSONAL <span class="grad-text">INTEREST</span></h2>
+      <div class="grid g4 interest-grid" style="margin:30px 0 56px">
+        ${data.interests.map(interest => `<article class="card reveal"><div class="ico"><img class="interest-icon" src="${text(interest.image)}" alt="" aria-hidden="true" loading="lazy"></div><h3>${text(interest.title)}</h3></article>`).join("")}
+      </div>
+      <h2 class="reveal">Moments</h2><p class="lead reveal">Klik foto untuk memperbesar.</p>
+      <div class="gallery">${data.gallery.map(photo => `<img src="${text(photo.src)}" alt="${text(photo.alt)}" loading="lazy" tabindex="0">`).join("")}</div>
+    </div></section>
+
+    <section id="contact"><div class="container contact">
+      <h2 class="reveal">LET'S <span class="grad-text">CONNECT</span></h2>
+      <p class="lead reveal">Hubungi saya untuk kolaborasi atau diskusi.</p>
+      <div class="grid g3">${data.contacts.map(contact => `
+        <a class="card reveal" href="${text(contactHref(contact))}"${contact.type === "email" ? "" : ' target="_blank" rel="noopener noreferrer"'}>
+          <div class="ico" aria-hidden="true">${text(contact.icon)}</div>
+          <div><h3>${text(contact.label)}</h3><small>${text(contactDisplay(contact))}</small></div>
+        </a>`).join("")}
+      </div>
+    </div></section>`;
+
+  $("#footer").innerHTML = `<div class="container">
+    <div class="top">
+      <div><h4>${text(data.profile.name.toUpperCase())}</h4><p>${text(data.footer.tagline)}</p><p><i>"${text(data.footer.quote)}"</i></p></div>
+      <ul>${data.footer.links.map(id => {
+        const item = data.navigation.find(link => link.id === id);
+        return item ? `<li><a href="#${text(item.id)}">${text(item.label)}</a></li>` : "";
+      }).join("")}</ul>
+      <ul id="socials">${data.contacts.filter(contact => contact.type === "instagram").map(contact => `<li>${externalLink(contactHref(contact), contact.label, "")}</li>`).join("")}</ul>
+    </div>
+    <p class="copy">© <span id="year">${new Date().getFullYear()}</span> ${text(data.profile.name)}. All rights reserved.</p>
+  </div>`;
+
+  function contactHref(contact) {
+    if (contact.type === "email") return `mailto:${contact.value}`;
+    if (contact.type === "whatsapp") {
+      const digits = contact.value.replace(/\D/g, "");
+      return `https://wa.me/${digits.startsWith("0") ? `62${digits.slice(1)}` : digits}`;
+    }
+    if (contact.type === "instagram") return `https://www.instagram.com/${contact.value.replace(/^@/, "")}/`;
+    return "#";
+  }
+
+  function contactDisplay(contact) {
+    return contact.type === "instagram" ? `@${contact.value.replace(/^@/, "")}` : contact.value;
+  }
+
   const header = $("header");
+  const menu = $("#menu");
+  const menuButton = $("#menuBtn");
   const links = $$("#menu a");
   addEventListener("scroll", () => {
     header.classList.toggle("scrolled", scrollY > 30);
-    const pos = scrollY + 120;
-    links.forEach(a => { const s = $(a.hash); a.classList.toggle("active", s && s.offsetTop <= pos && s.offsetTop + s.offsetHeight > pos); });
+    const position = scrollY + 120;
+    links.forEach(link => {
+      const section = $(link.hash);
+      link.classList.toggle("active", Boolean(section && section.offsetTop <= position && section.offsetTop + section.offsetHeight > position));
+    });
   });
 
-  // 2. Menu hamburger (mobile)
-  const menu = $("#menu");
-  $("#menuBtn").onclick = () => menu.classList.toggle("open");
-  links.forEach(a => a.addEventListener("click", () => menu.classList.remove("open")));
-
-  // 3. Scroll reveal dengan IntersectionObserver
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("show"); io.unobserve(e.target); } }), { threshold: .12 });
-  $$(".reveal").forEach(el => io.observe(el));
-
-  // 4. Gambar proyek/bisnis: pakai foto jika file ada, jika tidak tetap placeholder
-  $$(".thumb[data-img]").forEach(box => {
-    const img = new Image();
-    img.onload = () => { img.alt = ""; box.prepend(img); const s = $("small", box); if (s) s.remove(); };
-    img.src = box.dataset.img;
+  menuButton.addEventListener("click", () => {
+    const isOpen = menu.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", String(isOpen));
   });
+  links.forEach(link => link.addEventListener("click", () => {
+    menu.classList.remove("open");
+    menuButton.setAttribute("aria-expanded", "false");
+  }));
 
-  // 5. Tombol Detail Proyek
-  $$("[data-detail]").forEach(b => b.onclick = () => { const [t, d] = b.dataset.detail.split("|"); alert(t + "\n\n" + d); });
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        observer.unobserve(entry.target);
+      }
+    }), { threshold: .12 });
+    $$(".reveal").forEach(element => observer.observe(element));
+  } else {
+    $$(".reveal").forEach(element => element.classList.add("show"));
+  }
 
-  // 6. Tombol kontak: aktif hanya jika alamat sudah diisi
-  const makeHref = (k, v) => {
-    if (k === "email") return "mailto:" + v;
-    if (k === "whatsapp") {
-      const digits = v.replace(/\D/g, "");
-      const international = digits.startsWith("0") ? "62" + digits.slice(1) : digits;
-      return "https://wa.me/" + international;
-    }
-    if (k === "instagram") return "https://www.instagram.com/" + v.replace(/^@/, "") + "/";
-    return v;
+  $$("[data-detail]").forEach(button => button.addEventListener("click", () => {
+    alert(`${button.dataset.detailTitle}\n\n${button.dataset.detail}`);
+  }));
+
+  const lightbox = $("#lb");
+  const lightboxImage = $("img", lightbox);
+  const openLightbox = image => {
+    lightboxImage.src = image.src;
+    lightboxImage.alt = image.alt;
+    lightbox.classList.add("on");
   };
-  $$("[data-contact]").forEach(a => {
-    const k = a.dataset.contact, v = CONTACT[k];
-    if (v) {
-      a.href = makeHref(k, v);
-      a.target = "_blank";
-      a.rel = "noopener";
-      const s = $("small", a);
-      if (s) s.textContent = k === "instagram" ? "@" + v.replace(/^@/, "") : v;
-    }
-    else { a.addEventListener("click", e => { e.preventDefault(); alert("Kontak " + k + " belum diisi. Isi pada objek CONTACT di js/script.js."); }); }
+  $$(".gallery img").forEach(image => {
+    image.addEventListener("click", () => openLightbox(image));
+    image.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openLightbox(image);
+      }
+    });
   });
-
-  // 7. Lightbox galeri
-  const lb = $("#lb");
-  $$(".gallery img").forEach(i => i.onclick = () => { $("img", lb).src = i.src; lb.classList.add("on"); });
-  lb.onclick = () => lb.classList.remove("on");
-
-  // 8. Tahun copyright otomatis
-  $("#year").textContent = new Date().getFullYear();
+  lightbox.addEventListener("click", () => {
+    lightbox.classList.remove("on");
+    lightboxImage.removeAttribute("src");
+  });
 });
