@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <p class="roles reveal">${data.profile.roles.map((role, index) => `${index ? "<i>|</i>" : ""}<span>${text(role)}</span>`).join("")}</p>
           <p class="tag reveal">${text(data.profile.tagline.split(" ").slice(0, -1).join(" "))} <span class="grad-text">${text(data.profile.tagline.split(" ").slice(-1)[0])}</span></p>
           <p class="desc reveal">${text(data.profile.introduction)}</p>
-          <div class="hero-btns reveal"><a class="btn btn-primary" href="#projects"><span aria-hidden="true">🚀</span>Explore My Portfolio <span aria-hidden="true">›</span></a><a class="btn btn-ghost" href="#contact"><span aria-hidden="true">✉</span>Contact Me</a></div>
+          <div class="hero-btns"><a class="btn btn-primary" href="#projects"><span aria-hidden="true">🚀</span>Explore My Portfolio <span aria-hidden="true">›</span></a><a class="btn btn-ghost" href="#contact"><span aria-hidden="true">✉</span>Contact Me</a></div>
         </div>
         <div class="photo-frame reveal"><img src="${text(data.profile.heroImage)}" alt="Foto ${text(data.profile.name)} untuk bagian pembuka"></div>
       </div>
