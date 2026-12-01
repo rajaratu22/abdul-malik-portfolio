@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rajaratu22.github.io/abdul-malik-portfolio/sitemap.xml

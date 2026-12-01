@@ -5,20 +5,54 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Portofolio pribadi Abdul Malik, mahasiswa Teknologi Informasi yang tertarik pada web, IoT, dan robotika.">
 <title>Abdul Malik | Portofolio Pribadi</title>
+<meta name="theme-color" content="#10263d">
+<link rel="canonical" href="https://rajaratu22.github.io/abdul-malik-portfolio/">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Portofolio Abdul Malik">
+<meta property="og:title" content="Abdul Malik | Portofolio Pribadi">
+<meta property="og:description" content="Portofolio pribadi Abdul Malik, mahasiswa Teknologi Informasi dan wirausaha yang tertarik pada web, IoT, dan robotika.">
+<meta property="og:url" content="https://rajaratu22.github.io/abdul-malik-portfolio/">
+<meta property="og:image" content="https://rajaratu22.github.io/abdul-malik-portfolio/assets/images/hero-portrait.jpg">
+<meta property="og:image:alt" content="Foto Abdul Malik">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Abdul Malik | Portofolio Pribadi">
+<meta name="twitter:description" content="Portofolio pribadi Abdul Malik, mahasiswa Teknologi Informasi dan wirausaha.">
+<meta name="twitter:image" content="https://rajaratu22.github.io/abdul-malik-portfolio/assets/images/hero-portrait.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=7">
+<link rel="stylesheet" href="css/style.css?v=10">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Abdul Malik",
+  "url": "https://rajaratu22.github.io/abdul-malik-portfolio/",
+  "image": "https://rajaratu22.github.io/abdul-malik-portfolio/assets/images/hero-portrait.jpg",
+  "description": "Mahasiswa Teknologi Informasi dan wirausaha yang tertarik pada web, IoT, dan robotika.",
+  "knowsAbout": ["Pengembangan web", "Internet of Things", "Robotika", "Kewirausahaan"],
+  "sameAs": [
+    "https://github.com/rajaratu22",
+    "https://www.instagram.com/4_d_3_k_54p4h/"
+  ]
+}
+</script>
 </head>
 <body>
+<a class="skip-link" href="#portfolio">Lewati ke konten utama</a>
 <header id="top"><div class="container"><nav>
  <a href="#home" class="logo"><span>AM</span>ABDUL MALIK</a>
  <ul id="menu"></ul>
  <button id="menuBtn" aria-label="Buka menu" aria-expanded="false">☰</button>
 </nav></div></header>
 
-<main id="portfolio"></main>
+<main id="portfolio" tabindex="-1"></main>
 <footer id="footer"></footer>
-<div id="lb" role="dialog" aria-modal="true" aria-label="Tampilan foto diperbesar"><img alt=""></div>
+<dialog id="lb" class="lightbox" aria-label="Tampilan foto diperbesar">
+ <button id="lbClose" class="lightbox-close" type="button" aria-label="Tutup foto">×</button>
+ <img alt="">
+</dialog>
 <dialog id="projectDialog" class="project-dialog" aria-labelledby="projectDialogTitle">
  <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Tutup detail proyek">×</button></form>
  <p class="dialog-eyebrow">RINGKASAN KARYA</p>
@@ -29,7 +63,7 @@
 </dialog>
 <button id="backToTop" type="button" aria-label="Kembali ke atas"></button>
 
-<script src="js/portfolio-data.js?v=7"></script>
-<script src="js/script.js?v=7"></script>
+<script src="js/portfolio-data.js?v=10"></script>
+<script src="js/script.js?v=10"></script>
 </body>
 </html>

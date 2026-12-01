@@ -211,6 +211,20 @@ document.addEventListener("DOMContentLoaded", () => {
     menu.classList.remove("open");
     menuButton.setAttribute("aria-expanded", "false");
   }));
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+    const activeDialog = $('dialog[open]');
+    if (activeDialog && activeDialog.id === "lb") {
+      event.preventDefault();
+      activeDialog.close();
+      return;
+    }
+    if (menu.classList.contains("open")) {
+      menu.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.focus();
+    }
+  });
 
   backToTop.addEventListener("click", () => {
     const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
@@ -263,10 +277,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const lightbox = $("#lb");
   const lightboxImage = $("img", lightbox);
+  const lightboxClose = $("#lbClose");
+  let lightboxTrigger = null;
   const openLightbox = image => {
+    lightboxTrigger = image;
     lightboxImage.src = image.src;
     lightboxImage.alt = image.alt;
-    lightbox.classList.add("on");
+    lightbox.showModal();
+    lightboxClose.focus();
   };
   $$(".gallery img").forEach(image => {
     image.addEventListener("click", () => openLightbox(image));
@@ -277,8 +295,14 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   });
-  lightbox.addEventListener("click", () => {
-    lightbox.classList.remove("on");
+  lightboxClose.addEventListener("click", () => lightbox.close());
+  lightbox.addEventListener("click", event => {
+    if (event.target === lightbox) lightbox.close();
+  });
+  lightbox.addEventListener("close", () => {
     lightboxImage.removeAttribute("src");
+    lightboxImage.alt = "";
+    if (lightboxTrigger && lightboxTrigger.isConnected) lightboxTrigger.focus();
+    lightboxTrigger = null;
   });
 });
