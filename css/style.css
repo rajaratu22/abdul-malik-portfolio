@@ -152,8 +152,10 @@ footer .copy{border-top:1px solid rgba(229,203,164,.2);margin-top:30px;padding-t
 #lb{position:fixed;inset:0;background:rgba(8,9,8,.92);display:none;place-items:center;z-index:100;cursor:zoom-out}
 #lb.on{display:grid}#lb img{max-height:92vh;max-width:92vw;border-radius:14px}
 /* scroll reveal */
-.reveal{opacity:0;transform:translateY(30px);transition:.8s}.reveal.show{opacity:1;transform:none}
-.about-img.reveal{transform:translateY(30px) rotate(-1.5deg)}
+.reveal{opacity:0;translate:0 34px;transition:opacity .7s ease var(--reveal-delay,0ms),translate .7s cubic-bezier(.2,.7,.2,1) var(--reveal-delay,0ms)}
+.reveal.show{opacity:1;translate:0 0}
+.card.reveal{transition:opacity .7s ease var(--reveal-delay,0ms),translate .7s cubic-bezier(.2,.7,.2,1) var(--reveal-delay,0ms),transform .3s,border-color .3s,box-shadow .3s}
+.about-img.reveal{transform:rotate(-1.5deg)}
 .about-img.reveal.show{transform:rotate(-1.5deg)}
 /* ===== Responsif ===== */
 @media(max-width:900px){
@@ -164,4 +166,4 @@ footer .copy{border-top:1px solid rgba(229,203,164,.2);margin-top:30px;padding-t
 @media(max-width:680px){.hero{grid-template-columns:1fr;gap:34px}}
 @media(max-width:560px){section{padding:70px 0}section:not(#home)::after{top:28px;right:6%;width:36px}.g2,.g3,.g4,.info{grid-template-columns:1fr}.gallery{grid-template-columns:1fr;gap:20px;max-width:390px;margin:auto;padding:16px 12px}.gallery img:nth-child(n){transform:rotate(-2.8deg) translateY(6px)}.gallery img:nth-child(even){transform:rotate(2.8deg) translateY(-4px)}#skills .skill-card{background-position:center right}.values{grid-template-columns:1fr 1fr}.edu-row{flex-direction:column;align-items:flex-start}.org-gallery{height:360px;gap:6px;padding:8px;border-radius:16px}.org-photo{border-radius:9px}}
 @media(max-width:560px){.gallery img:nth-child(7){grid-column:1}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;translate:none}}

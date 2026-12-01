@@ -28,14 +28,14 @@ document.addEventListener("DOMContentLoaded", () => {
   $("#portfolio").innerHTML = `
     <section id="home"><i class="blob b1"></i><i class="blob b2"></i>
       <div class="container hero">
-        <div>
-          <h1>${text(data.profile.name.split(" ")[0].toUpperCase())} <span class="grad-text">${text(data.profile.name.split(" ").slice(1).join(" ").toUpperCase())}</span></h1>
-          <p class="roles">${data.profile.roles.map((role, index) => `${index ? "<i>|</i>" : ""}<span>${text(role)}</span>`).join("")}</p>
-          <p class="tag">${text(data.profile.tagline.split(" ").slice(0, -1).join(" "))} <span class="grad-text">${text(data.profile.tagline.split(" ").slice(-1)[0])}</span></p>
-          <p class="desc">${text(data.profile.introduction)}</p>
-          <div class="hero-btns"><a class="btn btn-primary" href="#projects"><span aria-hidden="true">🚀</span>Explore My Portfolio <span aria-hidden="true">›</span></a><a class="btn btn-ghost" href="#contact"><span aria-hidden="true">✉</span>Contact Me</a></div>
+        <div class="hero-copy">
+          <h1 class="reveal">${text(data.profile.name.split(" ")[0].toUpperCase())} <span class="grad-text">${text(data.profile.name.split(" ").slice(1).join(" ").toUpperCase())}</span></h1>
+          <p class="roles reveal">${data.profile.roles.map((role, index) => `${index ? "<i>|</i>" : ""}<span>${text(role)}</span>`).join("")}</p>
+          <p class="tag reveal">${text(data.profile.tagline.split(" ").slice(0, -1).join(" "))} <span class="grad-text">${text(data.profile.tagline.split(" ").slice(-1)[0])}</span></p>
+          <p class="desc reveal">${text(data.profile.introduction)}</p>
+          <div class="hero-btns reveal"><a class="btn btn-primary" href="#projects"><span aria-hidden="true">🚀</span>Explore My Portfolio <span aria-hidden="true">›</span></a><a class="btn btn-ghost" href="#contact"><span aria-hidden="true">✉</span>Contact Me</a></div>
         </div>
-        <div class="photo-frame"><img src="${text(data.profile.heroImage)}" alt="Foto ${text(data.profile.name)} untuk bagian pembuka"></div>
+        <div class="photo-frame reveal"><img src="${text(data.profile.heroImage)}" alt="Foto ${text(data.profile.name)} untuk bagian pembuka"></div>
       </div>
     </section>
 
@@ -166,6 +166,12 @@ document.addEventListener("DOMContentLoaded", () => {
     menu.classList.remove("open");
     menuButton.setAttribute("aria-expanded", "false");
   }));
+
+  $$(".hero-copy, .grid, .timeline").forEach(group => {
+    $$(".reveal", group).forEach((element, index) => {
+      element.style.setProperty("--reveal-delay", `${Math.min(index * 90, 360)}ms`);
+    });
+  });
 
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(entries => entries.forEach(entry => {
