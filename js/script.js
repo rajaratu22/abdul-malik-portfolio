@@ -31,10 +31,12 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="hero-copy">
           <span class="hero-eyebrow reveal">PORTOFOLIO PRIBADI <span aria-hidden="true">/</span> TEKNOLOGI &amp; KREATIVITAS</span>
           <h1 class="reveal">${text(data.profile.name.split(" ")[0].toUpperCase())} <span class="grad-text">${text(data.profile.name.split(" ").slice(1).join(" ").toUpperCase())}</span></h1>
-          <p class="roles reveal">${data.profile.roles.map((role, index) => `${index ? "<i>|</i>" : ""}<span>${text(role)}</span>`).join("")}</p>
+          <p class="roles reveal" aria-label="${text(data.profile.roles.join(", "))}">
+            <span id="roleTyping" aria-hidden="true">${text(data.profile.roles[0])}</span><span class="role-caret" aria-hidden="true"></span>
+          </p>
           <p class="tag reveal">${text(data.profile.tagline.split(" ").slice(0, -1).join(" "))} <span class="grad-text">${text(data.profile.tagline.split(" ").slice(-1)[0])}</span></p>
           <p class="desc reveal">${text(data.profile.introduction)}</p>
-          <div class="hero-btns"><a class="btn btn-primary" href="#projects">Lihat Karya <span aria-hidden="true">↗</span></a><a class="btn btn-ghost" href="assets/cv/abdul-malik-cv.pdf" download>Unduh CV (PDF)</a></div>
+          <div class="hero-btns"><a class="btn btn-primary" href="#projects">Lihat Karya <span aria-hidden="true">↗</span></a><a class="btn btn-ghost" href="#contact">Hubungi Saya</a><a class="btn btn-ghost" href="assets/cv/abdul-malik-cv.pdf" download>Unduh CV (PDF)</a></div>
         </div>
         <div class="photo-frame reveal"><img src="${text(data.profile.heroImage)}" alt="Foto ${text(data.profile.name)} untuk bagian pembuka"></div>
       </div>
@@ -80,7 +82,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ${data.projects.filters.map((filter, index) => `<button class="project-filter${index === 0 ? " active" : ""}" type="button" data-project-filter="${text(filter.value)}" aria-pressed="${index === 0}">${text(filter.label)}</button>`).join("")}
       </div>
       <div class="grid g3">${data.projects.items.map((item, index) => `
-        <article class="card reveal" data-project-category="${text(item.category)}">
+        <article class="card reveal project-card" data-project-category="${text(item.category)}">
           ${item.images
             ? `<div class="thumb investment-thumb" role="group" aria-label="${text(item.title)}">${item.images.map(image => `<img src="${text(image.src)}" alt="${text(image.alt)}" loading="lazy">`).join("")}</div>`
             : `<div class="thumb project-thumb project-thumb-${index + 1}${item.imageFit === "contain" ? " project-thumb-contain" : ""}${item.imageLayout === "wide" ? " project-thumb-wide" : ""}"><img src="${text(item.image)}" alt="${text(item.imageAlt)}" loading="lazy"></div>`}
@@ -137,6 +139,29 @@ document.addEventListener("DOMContentLoaded", () => {
       </div>
     </div></section>`;
 
+  const roleTyping = $("#roleTyping");
+  if (data.profile.roles.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let roleIndex = 0;
+    let characterIndex = data.profile.roles[0].length;
+    let deleting = true;
+    const typeRole = () => {
+      const role = data.profile.roles[roleIndex];
+      characterIndex += deleting ? -1 : 1;
+      roleTyping.textContent = role.slice(0, characterIndex);
+      let delay = deleting ? 45 : 75;
+      if (deleting && characterIndex === 0) {
+        deleting = false;
+        roleIndex = (roleIndex + 1) % data.profile.roles.length;
+        delay = 250;
+      } else if (!deleting && characterIndex === role.length) {
+        deleting = true;
+        delay = 1350;
+      }
+      setTimeout(typeRole, delay);
+    };
+    setTimeout(typeRole, 1600);
+  }
+
   $("#footer").innerHTML = `<div class="container">
     <div class="top">
       <div><h4>${text(data.profile.name.toUpperCase())}</h4><p>${text(data.footer.tagline)}</p><p><i>"${text(data.footer.quote)}"</i></p></div>
@@ -190,10 +215,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const menu = $("#menu");
   const menuButton = $("#menuBtn");
   const backToTop = $("#backToTop");
+  const scrollProgress = $("#scrollProgress");
   const links = $$("#menu a");
   const updateScrollState = () => {
     header.classList.toggle("scrolled", scrollY > 30);
     backToTop.classList.toggle("visible", scrollY > 420);
+    const scrollableHeight = document.documentElement.scrollHeight - innerHeight;
+    const progress = scrollableHeight > 0 ? Math.min(100, Math.round(scrollY / scrollableHeight * 100)) : 0;
+    scrollProgress.style.transform = `scaleX(${progress / 100})`;
+    scrollProgress.setAttribute("aria-valuenow", String(progress));
     const position = scrollY + 120;
     links.forEach(link => {
       const section = $(link.hash);
@@ -201,6 +231,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   };
   addEventListener("scroll", updateScrollState, { passive: true });
+  addEventListener("resize", updateScrollState, { passive: true });
   updateScrollState();
 
   menuButton.addEventListener("click", () => {
@@ -232,6 +263,23 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   const projectCards = $$("#projects [data-project-category]");
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches &&
+      !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    projectCards.forEach(card => {
+      card.addEventListener("pointermove", event => {
+        const bounds = card.getBoundingClientRect();
+        const horizontal = (event.clientX - bounds.left) / bounds.width;
+        const vertical = (event.clientY - bounds.top) / bounds.height;
+        card.style.setProperty("--tilt-x", `${((0.5 - vertical) * 4).toFixed(2)}deg`);
+        card.style.setProperty("--tilt-y", `${((horizontal - 0.5) * 4).toFixed(2)}deg`);
+      });
+      card.addEventListener("pointerleave", () => {
+        card.style.setProperty("--tilt-x", "0deg");
+        card.style.setProperty("--tilt-y", "0deg");
+      });
+    });
+  }
+
   $$("[data-project-filter]").forEach(button => button.addEventListener("click", () => {
     const selectedCategory = button.dataset.projectFilter;
     $$("[data-project-filter]").forEach(filter => {
