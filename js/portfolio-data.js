@@ -6,32 +6,33 @@ window.PORTFOLIO_DATA = {
     { label: "Pendidikan", id: "education" },
     { label: "Keahlian", id: "skills" },
     { label: "Proyek", id: "projects" },
+    { label: "Usaha", id: "business" },
     { label: "Organisasi", id: "organization" },
     { label: "Kontak", id: "contact" }
   ],
   profile: {
     name: "Abdul Malik",
-    roles: ["Mahasiswa Teknologi Informasi", "Kandidat PKL", "Web & IoT Enthusiast"],
-    tagline: "Membangun Solusi Digital dengan Teknologi",
-    introduction: "Mahasiswa Teknologi Informasi Universitas Annuqayah yang tertarik pada pengembangan web, IoT, dan robotika. Saat ini saya mempersiapkan diri untuk kesempatan PKL di PT Anargya Nusa Raya.",
+    roles: ["Mahasiswa Teknologi Informasi", "Web & IoT Enthusiast", "Wirausaha"],
+    tagline: "Belajar, Berkarya, dan Bertumbuh Lewat Teknologi",
+    introduction: "Saya mahasiswa Teknologi Informasi Universitas Annuqayah yang senang mengeksplorasi web, IoT, dan robotika. Di luar teknologi, saya juga terlibat dalam usaha distribusi LPG, ritel, dan pengiriman tembakau Madura.",
     heroImage: "assets/images/hero-portrait.jpg",
     aboutImage: "assets/images/about-portrait.png",
     aboutImageAlt: "Abdul Malik di dalam ruangan berlatar kota",
-    biography: "Saya mahasiswa semester 5 Program Studi Teknologi Informasi di Universitas Annuqayah. Minat saya meliputi pengembangan web, Internet of Things (IoT), dan robotika, yang saya eksplorasi melalui proyek-proyek pembelajaran. Saya juga aktif sebagai Wakil Sekretaris PSHT Ranting Guluk-Guluk. Saya siap belajar, berkolaborasi, dan mengembangkan pengalaman profesional melalui kesempatan PKL.",
+    biography: "Saya menempuh Program Studi Teknologi Informasi di Universitas Annuqayah dan mengeksplorasi pengembangan web, Internet of Things (IoT), serta robotika melalui proyek pribadi dan pembelajaran mandiri. Saya juga terlibat dalam beberapa kegiatan usaha: agen LPG, toko kelontong, toko pakaian, dan pengiriman tembakau Madura. Di bidang organisasi, saya aktif sebagai Wakil Sekretaris PSHT Ranting Guluk-Guluk.",
     facts: [
-      { label: "Status", value: "Mahasiswa Semester 5" },
+      { label: "Status", value: "Mahasiswa" },
       { label: "Program Studi", value: "Teknologi Informasi" },
       { label: "Fokus", value: "Web, IoT, dan Robotika" },
-      { label: "Tujuan", value: "Praktik Kerja Lapangan (PKL)" },
+      { label: "Kegiatan Usaha", value: "LPG, ritel, dan pengiriman" },
       { label: "Organisasi", value: "Wakil Sekretaris PSHT" }
     ],
-    tags: ["Teknologi Informasi", "Pengembangan Web", "Internet of Things", "Robotika", "Siap untuk PKL"]
+    tags: ["Teknologi Informasi", "Pengembangan Web", "Internet of Things", "Robotika", "Kewirausahaan"]
   },
   education: {
     subtitle: "Latar belakang pendidikan dan fokus studi saya.",
     items: [
       {
-        title: "Teknologi Informasi — Semester 5",
+        title: "Teknologi Informasi",
         image: "assets/images/formal.jpg",
         imageAlt: "Foto formal Abdul Malik",
         details: [
@@ -47,12 +48,11 @@ window.PORTFOLIO_DATA = {
     items: [
       { title: "Web Development", description: "Membangun website dengan fondasi web modern.", image: "assets/images/3d-web-development.svg", imageAlt: "Ilustrasi isometrik laptop pengembangan web", tags: ["HTML", "CSS", "JavaScript", "PHP", "Website Development"] },
       { title: "IoT Development", description: "Perangkat yang saling terhubung dan dapat dipantau.", image: "assets/images/3d-iot-systems.svg", imageAlt: "Ilustrasi isometrik papan IoT dan sensor", tags: ["ESP32", "Arduino", "Internet of Things", "IoT Monitoring"] },
-      { title: "Robotics", description: "Merancang dan menguji prototipe robot.", image: "assets/images/3d-robotics.svg", imageAlt: "Ilustrasi isometrik lengan robot", tags: ["Robotika", "Pengembangan prototipe", "Sistem kendali robot"] },
-      { title: "Trading & Market Analysis", description: "Membaca pasar dan grafik harga.", image: "assets/images/3d-data-analysis.svg", imageAlt: "Ilustrasi isometrik analisis data dan grafik", tags: ["Crypto", "Saham", "XAUUSD"] }
+      { title: "Robotics", description: "Merancang dan menguji prototipe robot.", image: "assets/images/3d-robotics.svg", imageAlt: "Ilustrasi isometrik lengan robot", tags: ["Robotika", "Pengembangan prototipe", "Sistem kendali robot"] }
     ]
   },
   projects: {
-    subtitle: "Proyek pembelajaran dan eksplorasi yang menggambarkan minat teknis saya.",
+    subtitle: "Pilihan karya dan eksplorasi yang mencerminkan minat serta proses belajar saya.",
     filters: [
       { label: "Semua Proyek", value: "all" },
       { label: "IoT", value: "iot" },
@@ -67,7 +67,7 @@ window.PORTFOLIO_DATA = {
         imageAlt: "Prototipe Robot MALIK berbasis ESP32",
         description: "Pengembangan robot mini berbasis ESP32 dengan konsep integrasi teknologi, sensor, kamera, dan kecerdasan buatan.",
         tags: ["ESP32", "Sensor", "Kamera", "AI"],
-        link: { label: "Detail Proyek", url: "https://cvtabungberkahjaya.great-site.net/" }
+        detail: "Eksplorasi prototipe robot mini dengan ESP32 serta sensor, kamera, dan konsep kecerdasan buatan. Fokusnya pada pengenalan integrasi perangkat dan sistem."
       },
       {
         title: "Smart River Cleaner",
@@ -76,21 +76,52 @@ window.PORTFOLIO_DATA = {
         imageAlt: "Prototipe Smart River Cleaner",
         description: "Pengembangan prototipe sistem atau robot pembersih sungai untuk membantu mengatasi permasalahan sampah di lingkungan perairan.",
         tags: ["Prototipe", "Robotika", "Lingkungan"],
-        detail: "Prototipe sistem atau robot pembersih sungai untuk membantu mengatasi sampah di lingkungan perairan."
+        detail: "Konsep prototipe robot atau sistem untuk membantu mengangkat sampah dari area sungai. Proyek ini mengeksplorasi teknologi yang berorientasi pada permasalahan lingkungan."
       },
       {
-        title: "Analisis Pasar Saham & Aset Digital",
+        title: "Analisis Saham & Aset Digital",
         category: "analysis",
         images: [
           { src: "assets/images/investment-stocks.jpg", alt: "Tampilan terkait saham" },
           { src: "assets/images/investment-bitcoin.jpg", alt: "Tampilan terkait Bitcoin" }
         ],
-        description: "Mempelajari pengembangan aset melalui saham dan Bitcoin dengan riset pasar, perencanaan, dan pengelolaan risiko.",
-        tags: ["Saham", "Bitcoin", "Analisis pasar", "Manajemen risiko"],
-        links: [
-          { label: "Saham · Stockbit", url: "https://stockbit.com/" },
-          { label: "Bitcoin · FLOQ", url: "https://floq.id/" }
-        ]
+        description: "Pembelajaran mandiri untuk memahami pergerakan pasar melalui riset informasi, pengamatan tren, dan pengelolaan risiko.",
+        tags: ["Saham", "Aset digital", "Riset", "Manajemen risiko"],
+        detail: "Catatan pembelajaran pribadi tentang saham dan aset digital, mencakup riset informasi, pengamatan tren, serta manajemen risiko."
+      }
+    ]
+  },
+  businesses: {
+    subtitle: "Kegiatan usaha yang saya jalani di bidang distribusi, ritel, dan pengiriman.",
+    items: [
+      {
+        icon: "lpg",
+        category: "Distribusi LPG",
+        title: "Agen LPG UUN",
+        description: "Usaha agen LPG yang saat ini dikenal dengan nama Agen UUN. Sistem informasinya menggunakan nama CV Tabung Berkah Jaya.",
+        tags: ["Agen LPG UUN", "Sistem informasi: CV Tabung Berkah Jaya"],
+        link: { label: "Lihat Sistem Informasi", url: "https://cvtabungberkahjaya.great-site.net/" }
+      },
+      {
+        icon: "store",
+        category: "Toko kelontong",
+        title: "Toko Sinar Jaya",
+        description: "Toko kelontong yang menyediakan berbagai kebutuhan sehari-hari.",
+        tags: ["Ritel", "Kebutuhan sehari-hari"]
+      },
+      {
+        icon: "clothing",
+        category: "Toko pakaian",
+        title: "Sinar Jaya 1, 2, dan 3",
+        description: "Tiga toko pakaian untuk pria dan wanita, dari anak-anak hingga dewasa, serta menyediakan sarung.",
+        tags: ["Pakaian pria dan wanita", "Anak-anak hingga dewasa", "Sarung"]
+      },
+      {
+        icon: "delivery",
+        category: "Pengiriman",
+        title: "Pengiriman Tembakau Madura",
+        description: "Kegiatan pengiriman tembakau Madura.",
+        tags: ["Tembakau Madura", "Pengiriman"]
       }
     ]
   },
@@ -106,14 +137,14 @@ window.PORTFOLIO_DATA = {
     ]
   },
   interests: [
-    { title: "Entrepreneurship" },
-    { title: "Technology" },
-    { title: "Web Development" },
+    { title: "Kewirausahaan" },
+    { title: "Teknologi" },
+    { title: "Pengembangan Web" },
     { title: "IoT" },
-    { title: "Robotics" },
-    { title: "Trading" },
-    { title: "Organization" },
-    { title: "Self Development" }
+    { title: "Robotika" },
+    { title: "Analisis Pasar" },
+    { title: "Organisasi" },
+    { title: "Pengembangan Diri" }
   ],
   gallery: [
     { src: "assets/images/seminar-b.jpg", alt: "Presentasi analisis grafik" },
@@ -126,13 +157,14 @@ window.PORTFOLIO_DATA = {
     { src: "assets/images/moment-night-coding.png", alt: "Bekerja dengan laptop pada malam hari" }
   ],
   contacts: [
-    { type: "email", label: "Email", value: "maliktrader063@gmail.com" },
+    { type: "email", label: "Email", value: "maliksentosa22@gmail.com" },
     { type: "whatsapp", label: "WhatsApp", value: "081225964103" },
-    { type: "instagram", label: "Instagram", value: "4_d_3_k_54p4h" }
+    { type: "instagram", label: "Instagram", value: "4_d_3_k_54p4h" },
+    { type: "github", label: "GitHub", value: "github.com/rajaratu22", url: "https://github.com/rajaratu22" }
   ],
   footer: {
-    tagline: "Mahasiswa Teknologi Informasi | Kandidat PKL",
+    tagline: "Mahasiswa Teknologi Informasi | Teknologi dan Kewirausahaan",
     quote: "Belajar, membangun, dan memberi dampak melalui teknologi.",
-    links: ["about", "skills", "projects", "organization", "contact"]
+    links: ["about", "skills", "projects", "business", "organization", "contact"]
   }
 };

@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Portofolio PKL Abdul Malik, mahasiswa Teknologi Informasi Universitas Annuqayah.">
-<title>Abdul Malik | Portofolio PKL Teknologi Informasi</title>
+<meta name="description" content="Portofolio pribadi Abdul Malik, mahasiswa Teknologi Informasi yang tertarik pada web, IoT, dan robotika.">
+<title>Abdul Malik | Portofolio Pribadi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
 <header id="top"><div class="container"><nav>
@@ -19,9 +19,17 @@
 <main id="portfolio"></main>
 <footer id="footer"></footer>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Tampilan foto diperbesar"><img alt=""></div>
+<dialog id="projectDialog" class="project-dialog" aria-labelledby="projectDialogTitle">
+ <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Tutup detail proyek">×</button></form>
+ <p class="dialog-eyebrow">RINGKASAN KARYA</p>
+ <h2 id="projectDialogTitle"></h2>
+ <p id="projectDialogDescription"></p>
+ <h3>Teknologi dan topik</h3>
+ <div id="projectDialogTags" class="chips"></div>
+</dialog>
 <button id="backToTop" type="button" aria-label="Kembali ke atas"></button>
 
-<script src="js/portfolio-data.js?v=4"></script>
-<script src="js/script.js?v=4"></script>
+<script src="js/portfolio-data.js?v=7"></script>
+<script src="js/script.js?v=7"></script>
 </body>
 </html>

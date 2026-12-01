@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return `<a class="${className}" href="${text(safeURL)}" target="_blank" rel="noopener noreferrer">${text(label)}</a>`;
   };
 
-  document.title = `${data.profile.name} | ${data.profile.roles.join(", ")}`;
+  document.title = `${data.profile.name} | Portofolio Pribadi`;
   $('meta[name="description"]').content = data.profile.introduction;
   $(".logo").innerHTML = `<span>${text(data.profile.name.split(/\s+/).map(part => part[0]).join("").slice(0, 2).toUpperCase())}</span>${text(data.profile.name.toUpperCase())}`;
   $("#menu").innerHTML = data.navigation.map((item, index) =>
@@ -29,12 +29,12 @@ document.addEventListener("DOMContentLoaded", () => {
     <section id="home"><i class="blob b1"></i><i class="blob b2"></i>
       <div class="container hero">
         <div class="hero-copy">
-          <span class="hero-eyebrow reveal">PORTOFOLIO PKL <span aria-hidden="true">/</span> PT ANARGYA NUSA RAYA</span>
+          <span class="hero-eyebrow reveal">PORTOFOLIO PRIBADI <span aria-hidden="true">/</span> TEKNOLOGI &amp; KREATIVITAS</span>
           <h1 class="reveal">${text(data.profile.name.split(" ")[0].toUpperCase())} <span class="grad-text">${text(data.profile.name.split(" ").slice(1).join(" ").toUpperCase())}</span></h1>
           <p class="roles reveal">${data.profile.roles.map((role, index) => `${index ? "<i>|</i>" : ""}<span>${text(role)}</span>`).join("")}</p>
           <p class="tag reveal">${text(data.profile.tagline.split(" ").slice(0, -1).join(" "))} <span class="grad-text">${text(data.profile.tagline.split(" ").slice(-1)[0])}</span></p>
           <p class="desc reveal">${text(data.profile.introduction)}</p>
-          <div class="hero-btns"><a class="btn btn-primary" href="#projects">Lihat Proyek <span aria-hidden="true">↗</span></a><a class="btn btn-ghost" href="#contact">Hubungi Saya</a></div>
+          <div class="hero-btns"><a class="btn btn-primary" href="#projects">Lihat Karya <span aria-hidden="true">↗</span></a><a class="btn btn-ghost" href="assets/cv/abdul-malik-cv.pdf" download>Unduh CV (PDF)</a></div>
         </div>
         <div class="photo-frame reveal"><img src="${text(data.profile.heroImage)}" alt="Foto ${text(data.profile.name)} untuk bagian pembuka"></div>
       </div>
@@ -85,9 +85,24 @@ document.addEventListener("DOMContentLoaded", () => {
             ? `<div class="thumb investment-thumb" role="group" aria-label="${text(item.title)}">${item.images.map(image => `<img src="${text(image.src)}" alt="${text(image.alt)}" loading="lazy">`).join("")}</div>`
             : `<div class="thumb project-thumb project-thumb-${index + 1}"><img src="${text(item.image)}" alt="${text(item.imageAlt)}" loading="lazy"></div>`}
           <h3>${text(item.title)}</h3><p>${text(item.description)}</p>${tags(item.tags)}
-          ${item.link ? externalLink(item.link.url, item.link.label) : ""}
-          ${item.detail ? `<button class="btn btn-ghost btn-sm" type="button" data-detail-title="${text(item.title)}" data-detail="${text(item.detail)}">Detail Proyek</button>` : ""}
-          ${item.links ? `<div class="project-links">${item.links.map(link => externalLink(link.url, link.label)).join("")}</div>` : ""}
+          <button class="btn btn-ghost btn-sm" type="button" data-project-detail="${index}">Detail Proyek</button>
+        </article>`).join("")}
+      </div>
+    </div></section>
+
+    <section id="business"><div class="container">
+      <h2 class="reveal">USAHA &amp; <span class="grad-text">KEWIRAUSAHAAN</span></h2>
+      <p class="lead reveal">${text(data.businesses.subtitle)}</p>
+      <div class="grid g2 business-grid">${data.businesses.items.map(item => `
+        <article class="card reveal business-card">
+          <div class="business-symbol" aria-hidden="true">${businessIcon(item.icon)}</div>
+          <div class="business-copy">
+            <span class="business-category">${text(item.category)}</span>
+            <h3>${text(item.title)}</h3>
+            <p>${text(item.description)}</p>
+            ${tags(item.tags)}
+            ${item.link ? externalLink(item.link.url, item.link.label) : ""}
+          </div>
         </article>`).join("")}
       </div>
     </div></section>
@@ -113,8 +128,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     <section id="contact"><div class="container contact">
       <h2 class="reveal">MARI <span class="grad-text">TERHUBUNG</span></h2>
-      <p class="lead reveal">Saya terbuka untuk berdiskusi mengenai kesempatan PKL dan kolaborasi.</p>
-      <div class="grid g3">${data.contacts.map(contact => `
+      <p class="lead reveal">Saya terbuka untuk bertukar ide, berdiskusi, dan berkolaborasi.</p>
+      <div class="grid g4">${data.contacts.map(contact => `
         <a class="card reveal" href="${text(contactHref(contact))}"${contact.type === "email" ? "" : ' target="_blank" rel="noopener noreferrer"'}>
           <div class="contact-symbol" aria-hidden="true">${contactIcon(contact.type)}</div>
           <div><h3>${text(contact.label)}</h3><small>${text(contactDisplay(contact))}</small></div>
@@ -129,7 +144,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const item = data.navigation.find(link => link.id === id);
         return item ? `<li><a href="#${text(item.id)}">${text(item.label)}</a></li>` : "";
       }).join("")}</ul>
-      <ul id="socials">${data.contacts.filter(contact => contact.type === "instagram").map(contact => `<li>${externalLink(contactHref(contact), contact.label, "")}</li>`).join("")}</ul>
+      <ul id="socials">${data.contacts.filter(contact => ["instagram", "github"].includes(contact.type)).map(contact => `<li>${externalLink(contactHref(contact), contact.label, "")}</li>`).join("")}</ul>
     </div>
     <p class="copy">© <span id="year">${new Date().getFullYear()}</span> ${text(data.profile.name)}. All rights reserved.</p>
   </div>`;
@@ -141,6 +156,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return `https://wa.me/${digits.startsWith("0") ? `62${digits.slice(1)}` : digits}`;
     }
     if (contact.type === "instagram") return `https://www.instagram.com/${contact.value.replace(/^@/, "")}/`;
+    if (contact.type === "github") return contact.url;
     return "#";
   }
 
@@ -152,9 +168,21 @@ document.addEventListener("DOMContentLoaded", () => {
     const icons = {
       email: '<path d="M4 7.5 12 13l8-5.5M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/>',
       whatsapp: '<path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5Z"/><path d="M9 8.5c.5 2.4 2.1 4 4.5 4.5l1-1 2 1c-.2 1.4-1.3 2.3-2.7 2.1-3.8-.6-6.8-3.6-7.4-7.4C6.2 6.3 7.1 5.2 8.5 5l1 2-0.5 1.5Z"/>',
-      instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.8" r=".8" fill="currentColor" stroke="none"/>'
+      instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.8" r=".8" fill="currentColor" stroke="none"/>',
+      github: '<path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.1-1.5 6.1-6.7a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6s-1.2-.4-3.7 1.4a12.8 12.8 0 0 0-6.7 0C5.8 1.2 4.6 1.6 4.6 1.6a4.8 4.8 0 0 0-.1 3.6 5.2 5.2 0 0 0-1.4 3.6c0 5.2 3.1 6.4 6.1 6.7a3.4 3.4 0 0 0-.9 2.6V22"/>'
     };
     if (!icons[type]) throw new Error(`Unsupported contact type: ${type}`);
+    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${icons[type]}</svg>`;
+  }
+
+  function businessIcon(type) {
+    const icons = {
+      lpg: '<path d="M9 3h6v3H9zM8 6h8v14H8z"/><path d="M10 10h4M10 14h4"/>',
+      store: '<path d="M4 10h16v10H4zM3 10l2-6h14l2 6"/><path d="M3 10a2 2 0 0 0 4 0 2 2 0 0 0 4 0 2 2 0 0 0 4 0 2 2 0 0 0 4 0 2 2 0 0 0 4 0M9 20v-5h6v5"/>',
+      clothing: '<path d="m8 4 4 2 4-2 5 4-3 4-2-1v9H8v-9l-2 1-3-4z"/><path d="m9 5 3 4 3-4"/>',
+      delivery: '<path d="M3 6h11v11H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="19" r="2"/><circle cx="18" cy="19" r="2"/>'
+    };
+    if (!icons[type]) throw new Error(`Unsupported business type: ${type}`);
     return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${icons[type]}</svg>`;
   }
 
@@ -220,9 +248,18 @@ document.addEventListener("DOMContentLoaded", () => {
     $$(".reveal").forEach(element => element.classList.add("show"));
   }
 
-  $$("[data-detail]").forEach(button => button.addEventListener("click", () => {
-    alert(`${button.dataset.detailTitle}\n\n${button.dataset.detail}`);
+  const projectDialog = $("#projectDialog");
+  $$("[data-project-detail]").forEach(button => button.addEventListener("click", () => {
+    const project = data.projects.items[Number(button.dataset.projectDetail)];
+    if (!project) throw new Error("Project details could not be found.");
+    $("#projectDialogTitle").textContent = project.title;
+    $("#projectDialogDescription").textContent = project.detail || project.description;
+    $("#projectDialogTags").innerHTML = project.tags.map(tag => `<span>${text(tag)}</span>`).join("");
+    projectDialog.showModal();
   }));
+  projectDialog.addEventListener("click", event => {
+    if (event.target === projectDialog) projectDialog.close();
+  });
 
   const lightbox = $("#lb");
   const lightboxImage = $("img", lightbox);

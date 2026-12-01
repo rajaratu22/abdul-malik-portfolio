@@ -328,3 +328,22 @@ footer .copy{border-color:rgba(226,239,244,.18);color:#aabac7}
  .skill-visual{width:min(100%,220px);margin:0 auto 8px}
  #backToTop{right:16px;bottom:16px;width:42px;height:42px}
 }
+
+#skills .skill-card:last-child:nth-child(odd){grid-column:1/-1;width:min(100%,560px);justify-self:center}
+.project-dialog{width:min(560px,calc(100% - 32px));margin:auto;padding:30px;border:1px solid #dce5eb;border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 24px 70px rgba(8,28,44,.24)}
+.project-dialog::backdrop{background:rgba(9,24,39,.62);backdrop-filter:blur(3px)}
+.dialog-close-form{display:flex;justify-content:flex-end}
+.dialog-close{width:36px;height:36px;border:1px solid #dce5eb;border-radius:50%;background:#fff;color:var(--navy);font-size:1.5rem;line-height:1;cursor:pointer}
+.dialog-eyebrow{margin:0 0 8px;color:var(--blue);font-size:.75rem;font-weight:800;letter-spacing:.1em}
+.project-dialog h2{padding-right:30px}
+.project-dialog>p:not(.dialog-eyebrow){margin:12px 0 22px;color:var(--muted);line-height:1.75}
+.project-dialog h3{font-size:.95rem}
+#projectDialogTags{margin-top:10px}
+.business-card{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:start;gap:16px}
+.business-symbol{display:grid;place-items:center;width:52px;height:52px;border-radius:13px;background:#e8f3f4;color:#176e78}
+.business-symbol svg{display:block;width:27px;height:27px}
+.business-category{color:var(--blue);font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.business-copy h3{margin:2px 0 7px}
+.business-copy p{color:var(--muted);font-size:.92rem}
+.business-copy .chips{gap:6px}
+.business-copy .chips span{padding:4px 9px;font-size:.73rem}
