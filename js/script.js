@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
     <section id="about"><div class="container about">
       <div class="about-img reveal"><img src="${text(data.profile.aboutImage)}" alt="${text(data.profile.aboutImageAlt)}"></div>
       <div class="about-content reveal">
-        <span class="about-badge"><span aria-hidden="true">✦</span> Tentang Saya</span>
+        <span class="about-badge">Tentang Saya</span>
         <h2>PROFIL <span class="grad-text">SINGKAT</span></h2>
         <p>${text(data.profile.biography)}</p>
         <div class="info">${data.profile.facts.map(fact => `<div><b>${text(fact.label)}</b>${text(fact.value)}</div>`).join("")}</div>
@@ -66,8 +66,9 @@ document.addEventListener("DOMContentLoaded", () => {
       <h2 class="reveal">KEAHLIAN <span class="grad-text">TEKNIS</span></h2>
       <p class="lead reveal">${text(data.skills.subtitle)}</p>
       <div class="grid g2">${data.skills.items.map(item => `
-        <article class="card reveal skill-card" style="--skill-accent:${text(item.accent)};--skill-image:url('../${text(item.image)}')">
-          <div class="ico">${text(item.icon)}</div><h3>${text(item.title)}</h3><p>${text(item.description)}</p>${tags(item.tags)}
+        <article class="card reveal skill-card">
+          <div class="skill-visual"><img src="${text(item.image)}" alt="${text(item.imageAlt)}" loading="lazy"></div>
+          <div class="skill-copy"><h3>${text(item.title)}</h3><p>${text(item.description)}</p>${tags(item.tags)}</div>
         </article>`).join("")}
       </div>
     </div></section>
@@ -75,11 +76,14 @@ document.addEventListener("DOMContentLoaded", () => {
     <section id="projects"><div class="container">
       <h2 class="reveal">PROYEK <span class="grad-text">PILIHAN</span></h2>
       <p class="lead reveal">${text(data.projects.subtitle)}</p>
+      <div class="project-filters" role="group" aria-label="Filter proyek">
+        ${data.projects.filters.map((filter, index) => `<button class="project-filter${index === 0 ? " active" : ""}" type="button" data-project-filter="${text(filter.value)}" aria-pressed="${index === 0}">${text(filter.label)}</button>`).join("")}
+      </div>
       <div class="grid g3">${data.projects.items.map((item, index) => `
-        <article class="card reveal">
+        <article class="card reveal" data-project-category="${text(item.category)}">
           ${item.images
             ? `<div class="thumb investment-thumb" role="group" aria-label="${text(item.title)}">${item.images.map(image => `<img src="${text(image.src)}" alt="${text(image.alt)}" loading="lazy">`).join("")}</div>`
-            : `<div class="thumb project-thumb project-thumb-${index + 1}">${text(item.icon || "")}<img src="${text(item.image)}" alt="" loading="lazy"></div>`}
+            : `<div class="thumb project-thumb project-thumb-${index + 1}"><img src="${text(item.image)}" alt="${text(item.imageAlt)}" loading="lazy"></div>`}
           <h3>${text(item.title)}</h3><p>${text(item.description)}</p>${tags(item.tags)}
           ${item.link ? externalLink(item.link.url, item.link.label) : ""}
           ${item.detail ? `<button class="btn btn-ghost btn-sm" type="button" data-detail-title="${text(item.title)}" data-detail="${text(item.detail)}">Detail Proyek</button>` : ""}
@@ -102,9 +106,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     <section id="interest"><div class="container">
       <h2 class="reveal">MINAT <span class="grad-text">LAINNYA</span></h2>
-      <div class="grid g4 interest-grid" style="margin:30px 0 56px">
-        ${data.interests.map(interest => `<article class="card reveal"><div class="ico"><img class="interest-icon" src="${text(interest.image)}" alt="" aria-hidden="true" loading="lazy"></div><h3>${text(interest.title)}</h3></article>`).join("")}
-      </div>
+      <div class="interest-cloud">${data.interests.map(interest => `<span>${text(interest.title)}</span>`).join("")}</div>
       <h2 class="reveal">GALERI</h2><p class="lead reveal">Dokumentasi kegiatan dan proses belajar.</p>
       <div class="gallery">${data.gallery.map(photo => `<img src="${text(photo.src)}" alt="${text(photo.alt)}" loading="lazy" tabindex="0">`).join("")}</div>
     </div></section>
@@ -114,7 +116,7 @@ document.addEventListener("DOMContentLoaded", () => {
       <p class="lead reveal">Saya terbuka untuk berdiskusi mengenai kesempatan PKL dan kolaborasi.</p>
       <div class="grid g3">${data.contacts.map(contact => `
         <a class="card reveal" href="${text(contactHref(contact))}"${contact.type === "email" ? "" : ' target="_blank" rel="noopener noreferrer"'}>
-          <div class="ico" aria-hidden="true">${text(contact.icon)}</div>
+          <div class="contact-symbol" aria-hidden="true">${contactIcon(contact.type)}</div>
           <div><h3>${text(contact.label)}</h3><small>${text(contactDisplay(contact))}</small></div>
         </a>`).join("")}
       </div>
@@ -146,18 +148,32 @@ document.addEventListener("DOMContentLoaded", () => {
     return contact.type === "instagram" ? `@${contact.value.replace(/^@/, "")}` : contact.value;
   }
 
+  function contactIcon(type) {
+    const icons = {
+      email: '<path d="M4 7.5 12 13l8-5.5M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/>',
+      whatsapp: '<path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5Z"/><path d="M9 8.5c.5 2.4 2.1 4 4.5 4.5l1-1 2 1c-.2 1.4-1.3 2.3-2.7 2.1-3.8-.6-6.8-3.6-7.4-7.4C6.2 6.3 7.1 5.2 8.5 5l1 2-0.5 1.5Z"/>',
+      instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.8" r=".8" fill="currentColor" stroke="none"/>'
+    };
+    if (!icons[type]) throw new Error(`Unsupported contact type: ${type}`);
+    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${icons[type]}</svg>`;
+  }
+
   const header = $("header");
   const menu = $("#menu");
   const menuButton = $("#menuBtn");
+  const backToTop = $("#backToTop");
   const links = $$("#menu a");
-  addEventListener("scroll", () => {
+  const updateScrollState = () => {
     header.classList.toggle("scrolled", scrollY > 30);
+    backToTop.classList.toggle("visible", scrollY > 420);
     const position = scrollY + 120;
     links.forEach(link => {
       const section = $(link.hash);
       link.classList.toggle("active", Boolean(section && section.offsetTop <= position && section.offsetTop + section.offsetHeight > position));
     });
-  });
+  };
+  addEventListener("scroll", updateScrollState, { passive: true });
+  updateScrollState();
 
   menuButton.addEventListener("click", () => {
     const isOpen = menu.classList.toggle("open");
@@ -166,6 +182,24 @@ document.addEventListener("DOMContentLoaded", () => {
   links.forEach(link => link.addEventListener("click", () => {
     menu.classList.remove("open");
     menuButton.setAttribute("aria-expanded", "false");
+  }));
+
+  backToTop.addEventListener("click", () => {
+    const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    scrollTo({ top: 0, behavior });
+  });
+
+  const projectCards = $$("#projects [data-project-category]");
+  $$("[data-project-filter]").forEach(button => button.addEventListener("click", () => {
+    const selectedCategory = button.dataset.projectFilter;
+    $$("[data-project-filter]").forEach(filter => {
+      const active = filter === button;
+      filter.classList.toggle("active", active);
+      filter.setAttribute("aria-pressed", String(active));
+    });
+    projectCards.forEach(card => {
+      card.hidden = selectedCategory !== "all" && card.dataset.projectCategory !== selectedCategory;
+    });
   }));
 
   $$(".hero-copy, .grid, .timeline").forEach(group => {

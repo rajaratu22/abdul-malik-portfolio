@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 360" role="img" aria-labelledby="title">
+  <title id="title">Ilustrasi 3D laptop pengembangan web</title>
+  <defs>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#173454"/>
+      <stop offset="1" stop-color="#0b172b"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#73e0d1"/>
+      <stop offset="1" stop-color="#2a91b5"/>
+    </linearGradient>
+    <linearGradient id="keyboard" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ecf7fb"/>
+      <stop offset="1" stop-color="#93b9cd"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="9"/>
+      <feOffset dy="12"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".24"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <ellipse cx="264" cy="301" rx="196" ry="33" fill="#17344a" opacity=".12"/>
+  <g filter="url(#shadow)">
+    <path d="m88 249 174-101 183 105-175 102z" fill="#17405b"/>
+    <path d="m88 249 182 106v17L88 266z" fill="#102b43"/>
+    <path d="m270 355 175-102v17L270 372z" fill="#0b2138"/>
+    <path d="m123 250 140-81 144 83-141 82z" fill="url(#keyboard)"/>
+    <path d="m169 273 96-55 94 54-96 56z" fill="#d7e9ef"/>
+    <path d="m190 274 74-43 70 41-74 43z" fill="#91b7c8"/>
+    <path d="m187 274 17-10 12 7-17 10zm26-15 17-10 12 7-17 10zm26-15 17-10 12 7-17 10zm26-15 17-10 12 7-17 10z" fill="#eff8fa"/>
+    <path d="m214 291 17-10 12 7-17 10zm26-15 17-10 12 7-17 10zm26-15 17-10 12 7-17 10zm26-15 17-10 12 7-17 10z" fill="#eff8fa"/>
+    <path d="m236 307 17-10 12 7-17 10zm26-15 17-10 12 7-17 10zm26-15 17-10 12 7-17 10z" fill="#eff8fa"/>
+    <path d="m123 101 157-91 206 119-157 92z" fill="#091a2c"/>
+    <path d="m123 101 206 120v18L123 119z" fill="#0b2138"/>
+    <path d="m329 221 157-92v18l-157 92z" fill="#163a55"/>
+    <path d="m140 102 139-81 187 108-139 81z" fill="url(#screen)"/>
+    <path d="m174 91 45 26-11 7-45-26z" fill="#70ded0"/>
+    <path d="m224 120 79 46-11 7-79-46z" fill="#76b8ec"/>
+    <path d="m158 112 31 18-11 7-31-18zm52 30 88 51-11 7-88-51z" fill="#8d9db7"/>
+    <path d="m195 136 48 28-11 7-48-28z" fill="#c28ef1"/>
+    <path d="m250 168 41 24-11 7-41-24z" fill="#f3bd71"/>
+    <path d="m142 126 36 21-11 7-36-21zm66 38 64 37-11 7-64-37z" fill="#6bd8b2"/>
+    <circle cx="133" cy="108" r="3" fill="#78ddcf"/>
+    <circle cx="143" cy="114" r="3" fill="#eaa883"/>
+    <circle cx="153" cy="120" r="3" fill="#f4d17e"/>
+  </g>
+  <circle cx="431" cy="71" r="5" fill="#59c6c6" opacity=".72"/>
+  <circle cx="89" cy="183" r="4" fill="#85b8d5" opacity=".72"/>
+</svg>

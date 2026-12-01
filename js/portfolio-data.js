@@ -45,33 +45,42 @@ window.PORTFOLIO_DATA = {
   skills: {
     subtitle: "Area teknologi yang sedang saya pelajari melalui perkuliahan dan proyek.",
     items: [
-      { title: "Web Development", icon: "💻", description: "Membangun website dengan fondasi web modern.", image: "assets/images/skill-web-development.jpg", accent: "#f3263b", tags: ["HTML", "CSS", "JavaScript", "PHP", "Website Development"] },
-      { title: "IoT Development", icon: "📡", description: "Perangkat yang saling terhubung dan dapat dipantau.", image: "assets/images/skill-iot-development.jpg", accent: "#078aff", tags: ["ESP32", "Arduino", "Internet of Things", "IoT Monitoring"] },
-      { title: "Robotics", icon: "🤖", description: "Merancang dan menguji prototipe robot.", image: "assets/images/skill-robotics.jpg", accent: "#18d84b", tags: ["Robotika", "Pengembangan prototipe", "Sistem kendali robot"] },
-      { title: "Trading & Market Analysis", icon: "📈", description: "Membaca pasar dan grafik harga.", image: "assets/images/skill-trading-analysis.jpg", accent: "#f5a400", tags: ["Crypto", "Saham", "XAUUSD"] }
+      { title: "Web Development", description: "Membangun website dengan fondasi web modern.", image: "assets/images/3d-web-development.svg", imageAlt: "Ilustrasi isometrik laptop pengembangan web", tags: ["HTML", "CSS", "JavaScript", "PHP", "Website Development"] },
+      { title: "IoT Development", description: "Perangkat yang saling terhubung dan dapat dipantau.", image: "assets/images/3d-iot-systems.svg", imageAlt: "Ilustrasi isometrik papan IoT dan sensor", tags: ["ESP32", "Arduino", "Internet of Things", "IoT Monitoring"] },
+      { title: "Robotics", description: "Merancang dan menguji prototipe robot.", image: "assets/images/3d-robotics.svg", imageAlt: "Ilustrasi isometrik lengan robot", tags: ["Robotika", "Pengembangan prototipe", "Sistem kendali robot"] },
+      { title: "Trading & Market Analysis", description: "Membaca pasar dan grafik harga.", image: "assets/images/3d-data-analysis.svg", imageAlt: "Ilustrasi isometrik analisis data dan grafik", tags: ["Crypto", "Saham", "XAUUSD"] }
     ]
   },
   projects: {
     subtitle: "Proyek pembelajaran dan eksplorasi yang menggambarkan minat teknis saya.",
+    filters: [
+      { label: "Semua Proyek", value: "all" },
+      { label: "IoT", value: "iot" },
+      { label: "Robotika", value: "robotics" },
+      { label: "Analisis Data", value: "analysis" }
+    ],
     items: [
       {
         title: "Robot MALIK",
-        icon: "🤖",
+        category: "iot",
         image: "assets/images/robot-malik.jpg",
+        imageAlt: "Prototipe Robot MALIK berbasis ESP32",
         description: "Pengembangan robot mini berbasis ESP32 dengan konsep integrasi teknologi, sensor, kamera, dan kecerdasan buatan.",
         tags: ["ESP32", "Sensor", "Kamera", "AI"],
         link: { label: "Detail Proyek", url: "https://cvtabungberkahjaya.great-site.net/" }
       },
       {
         title: "Smart River Cleaner",
-        icon: "🌊",
+        category: "robotics",
         image: "assets/images/smart-river-cleaner.jpg",
+        imageAlt: "Prototipe Smart River Cleaner",
         description: "Pengembangan prototipe sistem atau robot pembersih sungai untuk membantu mengatasi permasalahan sampah di lingkungan perairan.",
         tags: ["Prototipe", "Robotika", "Lingkungan"],
         detail: "Prototipe sistem atau robot pembersih sungai untuk membantu mengatasi sampah di lingkungan perairan."
       },
       {
         title: "Analisis Pasar Saham & Aset Digital",
+        category: "analysis",
         images: [
           { src: "assets/images/investment-stocks.jpg", alt: "Tampilan terkait saham" },
           { src: "assets/images/investment-bitcoin.jpg", alt: "Tampilan terkait Bitcoin" }
@@ -97,14 +106,14 @@ window.PORTFOLIO_DATA = {
     ]
   },
   interests: [
-    { title: "Entrepreneurship", image: "assets/images/interest-entrepreneurship.svg" },
-    { title: "Technology", image: "assets/images/interest-technology.svg" },
-    { title: "Web Development", image: "assets/images/interest-web-development.svg" },
-    { title: "IoT", image: "assets/images/interest-iot.svg" },
-    { title: "Robotics", image: "assets/images/interest-robotics.svg" },
-    { title: "Trading", image: "assets/images/interest-trading.svg" },
-    { title: "Organization", image: "assets/images/interest-organization.svg" },
-    { title: "Self Development", image: "assets/images/interest-self-development.svg" }
+    { title: "Entrepreneurship" },
+    { title: "Technology" },
+    { title: "Web Development" },
+    { title: "IoT" },
+    { title: "Robotics" },
+    { title: "Trading" },
+    { title: "Organization" },
+    { title: "Self Development" }
   ],
   gallery: [
     { src: "assets/images/seminar-b.jpg", alt: "Presentasi analisis grafik" },
@@ -117,9 +126,9 @@ window.PORTFOLIO_DATA = {
     { src: "assets/images/moment-night-coding.png", alt: "Bekerja dengan laptop pada malam hari" }
   ],
   contacts: [
-    { type: "email", label: "Email", value: "maliktrader063@gmail.com", icon: "✉" },
-    { type: "whatsapp", label: "WhatsApp", value: "081225964103", icon: "◉" },
-    { type: "instagram", label: "Instagram", value: "4_d_3_k_54p4h", icon: "◎" }
+    { type: "email", label: "Email", value: "maliktrader063@gmail.com" },
+    { type: "whatsapp", label: "WhatsApp", value: "081225964103" },
+    { type: "instagram", label: "Instagram", value: "4_d_3_k_54p4h" }
   ],
   footer: {
     tagline: "Mahasiswa Teknologi Informasi | Kandidat PKL",

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 360" role="img" aria-labelledby="title">
+  <title id="title">Ilustrasi 3D lengan robot pada meja prototipe</title>
+  <defs>
+    <linearGradient id="arm" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#71d5ce"/>
+      <stop offset="1" stop-color="#238395"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f0f7fa"/>
+      <stop offset="1" stop-color="#8ba8bb"/>
+    </linearGradient>
+    <linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#2c4864"/>
+      <stop offset="1" stop-color="#172c46"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="9"/>
+      <feOffset dy="12"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".22"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <ellipse cx="259" cy="307" rx="182" ry="30" fill="#17344a" opacity=".12"/>
+  <g filter="url(#shadow)">
+    <path d="m103 252 158-92 173 100-158 92z" fill="#153b54"/>
+    <path d="m103 252 173 100v17l-173-100z" fill="#0c2b42"/>
+    <path d="m276 352 158-92v17l-158 92z" fill="#0d243a"/>
+    <path d="m176 259 87-50 95 55-87 50z" fill="url(#base)"/>
+    <path d="m176 259 95 55v20l-95-55z" fill="#12263d"/>
+    <path d="m271 314 87-50v20l-87 50z" fill="#0e2036"/>
+    <path d="m211 247 42-24 40 23-42 24z" fill="#58718a"/>
+    <path d="m228 239 10-48 21 5-11 52z" fill="url(#arm)" stroke="#286f80" stroke-width="2"/>
+    <path d="m236 195 18-13 68 18-16 20z" fill="url(#steel)" stroke="#708ca2" stroke-width="2"/>
+    <path d="m306 200 17-13 16 8-17 15z" fill="#d9e8ee"/>
+    <path d="m316 201 36-49 18 13-34 50z" fill="url(#arm)" stroke="#286f80" stroke-width="2"/>
+    <path d="m350 154 18-13 15 9-17 15z" fill="#dceaf0"/>
+    <path d="m362 157 39 15-8 19-40-15z" fill="url(#steel)" stroke="#708ca2" stroke-width="2"/>
+    <path d="m394 174 19-4 5 9-18 6zm-3 15 18 7-3 9-20-6z" fill="#31506b"/>
+    <ellipse cx="241" cy="198" rx="19" ry="13" transform="rotate(-24 241 198)" fill="#f0f8fa" stroke="#3b8c95" stroke-width="6"/>
+    <ellipse cx="362" cy="158" rx="15" ry="11" transform="rotate(32 362 158)" fill="#f0f8fa" stroke="#3b8c95" stroke-width="6"/>
+    <ellipse cx="324" cy="207" rx="15" ry="11" transform="rotate(20 324 207)" fill="#e9f2f6" stroke="#3b8c95" stroke-width="5"/>
+    <path d="m232 193 16 9m105-48 14 8m-50 38 14 8" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+    <path d="m184 261 78-45 82 48m-118 12 72-42" fill="none" stroke="#74cbc5" stroke-width="2" opacity=".65"/>
+    <circle cx="204" cy="267" r="5" fill="#f1c878"/>
+    <circle cx="331" cy="278" r="5" fill="#f1c878"/>
+  </g>
+  <circle cx="108" cy="112" r="5" fill="#59c6c6" opacity=".72"/>
+  <circle cx="421" cy="86" r="4" fill="#85b8d5" opacity=".72"/>
+</svg>

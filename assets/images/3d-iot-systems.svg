@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 360" role="img" aria-labelledby="title">
+  <title id="title">Ilustrasi 3D papan IoT dan sensor terhubung</title>
+  <defs>
+    <linearGradient id="board" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#32aa9e"/>
+      <stop offset="1" stop-color="#14666e"/>
+    </linearGradient>
+    <linearGradient id="chip" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#425a76"/>
+      <stop offset="1" stop-color="#182b43"/>
+    </linearGradient>
+    <linearGradient id="sensor" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#effaff"/>
+      <stop offset="1" stop-color="#91c5d4"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="9"/>
+      <feOffset dy="12"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".22"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <ellipse cx="261" cy="306" rx="187" ry="30" fill="#17344a" opacity=".12"/>
+  <g filter="url(#shadow)">
+    <path d="m95 239 168-97 185 107-168 97z" fill="#123d54"/>
+    <path d="m95 239 185 107v17L95 256z" fill="#0b2d42"/>
+    <path d="m280 346 168-97v17l-168 97z" fill="#0c253a"/>
+    <path d="m117 225 145-84 158 91-145 84z" fill="url(#board)"/>
+    <path d="m136 222 34-20v-27l-34 20z" fill="#c8e8ed"/>
+    <path d="m136 195 34 19v-28l-34-19z" fill="#80b8c5"/>
+    <path d="m170 214 27-16v-25l-27 16z" fill="#effafd"/>
+    <path d="m170 189 27 15v-25l-27-15z" fill="#a5d1d8"/>
+    <path d="m207 205 65-38 73 42-65 38z" fill="url(#chip)"/>
+    <path d="m207 205 73 42v14l-73-42z" fill="#12263c"/>
+    <path d="m280 247 65-38v14l-65 38z" fill="#233b56"/>
+    <path d="m223 205 49-28 43 25-49 28z" fill="#243f5b"/>
+    <path d="m236 205 35-20 30 17-35 20z" fill="#64d5c4"/>
+    <path d="m346 221 30-17 33 19-30 17z" fill="#f1c878"/>
+    <path d="m346 221 33 19v21l-33-19z" fill="#c69055"/>
+    <path d="m379 240 30-17v21l-30 17z" fill="#9d6f48"/>
+    <path d="m198 266 24-14 30 18-24 14z" fill="#d7f0f3"/>
+    <path d="m228 284 24-14 28 16-24 14z" fill="#a8d7dc"/>
+    <path d="m167 234 12-7v30l-12 7zm18-10 8-5v30l-8 5zm171 45 7-4v18l-7 4zm13-8 7-4v18l-7 4z" fill="#d5efed"/>
+    <path d="m162 201-30-52m46 57 14-83m150 105 53-61m-33 79 75-23" fill="none" stroke="#76e0d0" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+    <circle cx="132" cy="146" r="14" fill="url(#sensor)" stroke="#fff" stroke-width="3"/>
+    <circle cx="192" cy="119" r="14" fill="url(#sensor)" stroke="#fff" stroke-width="3"/>
+    <circle cx="397" cy="142" r="14" fill="url(#sensor)" stroke="#fff" stroke-width="3"/>
+    <circle cx="431" cy="218" r="14" fill="url(#sensor)" stroke="#fff" stroke-width="3"/>
+    <circle cx="132" cy="146" r="4" fill="#168b91"/>
+    <circle cx="192" cy="119" r="4" fill="#168b91"/>
+    <circle cx="397" cy="142" r="4" fill="#168b91"/>
+    <circle cx="431" cy="218" r="4" fill="#168b91"/>
+  </g>
+  <circle cx="87" cy="102" r="5" fill="#59c6c6" opacity=".72"/>
+  <circle cx="445" cy="87" r="4" fill="#85b8d5" opacity=".72"/>
+</svg>
