@@ -64,12 +64,49 @@ window.PORTFOLIO_DATA = {
       {
         title: "MADURAGO — Pemesanan & Pengantaran",
         category: "web",
-        image: "assets/images/madurago-logo.png",
-        imageAlt: "Ilustrasi kurir dan identitas MADURAGO",
-        imageFit: "contain",
+        image: "assets/images/madurago-home.jpg",
+        imageAlt: "Tangkapan layar halaman beranda MADURAGO",
+        imageLayout: "wide",
         description: "Platform layanan lokal untuk menjelajah katalog, memesan produk, dan memantau pengantaran.",
         tags: ["PHP", "JavaScript", "MySQL", "GPS", "Leaflet"],
-        detail: "Proyek web layanan lokal dengan katalog dan pencarian produk, keranjang, checkout, akun pemesan, serta dashboard admin dan kurir. Fitur pelacakan menampilkan status pesanan dan lokasi GPS kurir di peta ketika kurir mengaktifkan GPS. Dikembangkan menggunakan PHP, JavaScript, MySQL, dan Leaflet dengan peta OpenStreetMap."
+        detail: "Proyek web layanan lokal dengan katalog dan pencarian produk, keranjang, checkout, akun pemesan, serta dashboard admin dan kurir. Fitur pelacakan menampilkan status pesanan dan lokasi GPS kurir di peta ketika kurir mengaktifkan GPS. Dikembangkan menggunakan PHP, JavaScript, MySQL, dan Leaflet dengan peta OpenStreetMap. Galeri menampilkan antarmuka publik; dashboard admin dan kurir memerlukan lingkungan PHP/MySQL lokal.",
+        screenshots: [
+          {
+            src: "assets/images/madurago-home.jpg",
+            alt: "Beranda MADURAGO dengan navigasi, layanan, dan ilustrasi kurir",
+            label: "Beranda"
+          },
+          {
+            src: "assets/images/madurago-categories.jpg",
+            alt: "Daftar kategori layanan MADURAGO",
+            label: "Kategori layanan"
+          },
+          {
+            src: "assets/images/madurago-catalog-1.jpg",
+            alt: "Katalog MADURAGO dengan filter kategori dan produk",
+            label: "Katalog produk"
+          },
+          {
+            src: "assets/images/madurago-catalog-2.jpg",
+            alt: "Bagian lanjutan katalog produk MADURAGO",
+            label: "Katalog produk (lanjutan)"
+          },
+          {
+            src: "assets/images/madurago-tracking.jpg",
+            alt: "Formulir pelacakan pesanan MADURAGO",
+            label: "Pelacakan pesanan"
+          },
+          {
+            src: "assets/images/madurago-about.jpg",
+            alt: "Bagian Tentang MADURAGO dan footer situs",
+            label: "Tentang & footer"
+          },
+          {
+            src: "assets/images/madurago-login.jpg",
+            alt: "Formulir masuk akun pemesan MADURAGO",
+            label: "Masuk akun pemesan"
+          }
+        ]
       },
       {
         title: "Robot MALIK",

@@ -83,7 +83,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <article class="card reveal" data-project-category="${text(item.category)}">
           ${item.images
             ? `<div class="thumb investment-thumb" role="group" aria-label="${text(item.title)}">${item.images.map(image => `<img src="${text(image.src)}" alt="${text(image.alt)}" loading="lazy">`).join("")}</div>`
-            : `<div class="thumb project-thumb project-thumb-${index + 1}${item.imageFit === "contain" ? " project-thumb-contain" : ""}"><img src="${text(item.image)}" alt="${text(item.imageAlt)}" loading="lazy"></div>`}
+            : `<div class="thumb project-thumb project-thumb-${index + 1}${item.imageFit === "contain" ? " project-thumb-contain" : ""}${item.imageLayout === "wide" ? " project-thumb-wide" : ""}"><img src="${text(item.image)}" alt="${text(item.imageAlt)}" loading="lazy"></div>`}
           <h3>${text(item.title)}</h3><p>${text(item.description)}</p>${tags(item.tags)}
           <button class="btn btn-ghost btn-sm" type="button" data-project-detail="${index}">Detail Proyek</button>
         </article>`).join("")}
@@ -263,12 +263,22 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   const projectDialog = $("#projectDialog");
+  const projectDialogGallery = $("#projectDialogGallery");
+  const projectDialogScreenshotsTitle = $("#projectDialogScreenshotsTitle");
   $$("[data-project-detail]").forEach(button => button.addEventListener("click", () => {
     const project = data.projects.items[Number(button.dataset.projectDetail)];
     if (!project) throw new Error("Project details could not be found.");
     $("#projectDialogTitle").textContent = project.title;
     $("#projectDialogDescription").textContent = project.detail || project.description;
     $("#projectDialogTags").innerHTML = project.tags.map(tag => `<span>${text(tag)}</span>`).join("");
+    const screenshots = project.screenshots || [];
+    projectDialogScreenshotsTitle.hidden = screenshots.length === 0;
+    projectDialogGallery.hidden = screenshots.length === 0;
+    projectDialogGallery.innerHTML = screenshots.map(image => `
+      <button class="project-dialog-shot" type="button" aria-label="Perbesar: ${text(image.label)}">
+        <img src="${text(image.src)}" alt="${text(image.alt)}" loading="lazy">
+        <span>${text(image.label)}</span>
+      </button>`).join("");
     projectDialog.showModal();
   }));
   projectDialog.addEventListener("click", event => {
@@ -279,21 +289,25 @@ document.addEventListener("DOMContentLoaded", () => {
   const lightboxImage = $("img", lightbox);
   const lightboxClose = $("#lbClose");
   let lightboxTrigger = null;
-  const openLightbox = image => {
-    lightboxTrigger = image;
+  const openLightbox = (image, trigger = image) => {
+    lightboxTrigger = trigger;
     lightboxImage.src = image.src;
     lightboxImage.alt = image.alt;
     lightbox.showModal();
     lightboxClose.focus();
   };
   $$(".gallery img").forEach(image => {
-    image.addEventListener("click", () => openLightbox(image));
+    image.addEventListener("click", () => openLightbox(image, image));
     image.addEventListener("keydown", event => {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
-        openLightbox(image);
+        openLightbox(image, image);
       }
     });
+  });
+  projectDialogGallery.addEventListener("click", event => {
+    const trigger = event.target.closest(".project-dialog-shot");
+    if (trigger) openLightbox($("img", trigger), trigger);
   });
   lightboxClose.addEventListener("click", () => lightbox.close());
   lightbox.addEventListener("click", event => {
