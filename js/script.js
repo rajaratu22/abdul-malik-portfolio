@@ -26,20 +26,31 @@ document.addEventListener("DOMContentLoaded", () => {
   ).join("");
 
   $("#portfolio").innerHTML = `
-    <section id="home"><i class="blob b1"></i><i class="blob b2"></i>
+    <section id="home">
       <div class="container hero">
         <div class="hero-copy">
-          <span class="hero-eyebrow reveal">PORTOFOLIO PRIBADI <span aria-hidden="true">/</span> TEKNOLOGI &amp; KREATIVITAS</span>
-          <h1 class="reveal">${text(data.profile.name.split(" ")[0].toUpperCase())} <span class="grad-text">${text(data.profile.name.split(" ").slice(1).join(" ").toUpperCase())}</span></h1>
+          <span class="hero-eyebrow reveal">PORTOFOLIO PRIBADI <span aria-hidden="true">/</span> INFORMATION TECHNOLOGY</span>
+          <p class="availability reveal"><span aria-hidden="true"></span>${text(data.profile.availability)}</p>
+          <h1 class="reveal"><span>${text(data.profile.name.split(" ")[0].toUpperCase())}</span><span class="grad-text">${text(data.profile.name.split(" ").slice(1).join(" ").toUpperCase())}</span></h1>
           <p class="roles reveal" aria-label="${text(data.profile.roles.join(", "))}">
             <span id="roleTyping" aria-hidden="true">${text(data.profile.roles[0])}</span><span class="role-caret" aria-hidden="true"></span>
           </p>
-          <p class="tag reveal">${text(data.profile.tagline.split(" ").slice(0, -1).join(" "))} <span class="grad-text">${text(data.profile.tagline.split(" ").slice(-1)[0])}</span></p>
-          <p class="desc reveal">${text(data.profile.introduction)}</p>
-          <div class="hero-btns"><a class="btn btn-primary" href="#projects">Lihat Karya <span aria-hidden="true">↗</span></a><a class="btn btn-ghost" href="#contact">Hubungi Saya</a><a class="btn btn-ghost" href="assets/cv/abdul-malik-cv.pdf" download>Unduh CV (PDF)</a></div>
+          <h2 class="hero-headline reveal">${text(data.profile.heroHeadline)}</h2>
+          <p class="tag reveal">${text(data.profile.tagline)}</p>
+          <p class="desc reveal">${text(data.profile.heroSubheadline)}</p>
+          <div class="hero-btns">
+            <a class="btn btn-primary magnetic" href="#projects">Explore Projects <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost magnetic" href="#contact">Contact Me</a>
+            <a class="btn btn-ghost magnetic" href="assets/cv/abdul-malik-cv.pdf" download>Download CV</a>
+          </div>
         </div>
-        <div class="photo-frame reveal"><img src="${text(data.profile.heroImage)}" alt="Foto ${text(data.profile.name)} untuk bagian pembuka"></div>
+        <div class="photo-frame reveal">
+          <span class="photo-index" aria-hidden="true">01 / PROFILE</span>
+          <img src="${text(data.profile.heroImage)}" alt="Foto ${text(data.profile.name)} untuk bagian pembuka" fetchpriority="high">
+          <span class="photo-caption">${text(data.profile.name)} <span>— Developer &amp; Digital Innovator</span></span>
+        </div>
       </div>
+      <a class="scroll-cue" href="#about"><span aria-hidden="true"></span>SCROLL TO DISCOVER</a>
     </section>
 
     <section id="about"><div class="container about">
@@ -82,7 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ${data.projects.filters.map((filter, index) => `<button class="project-filter${index === 0 ? " active" : ""}" type="button" data-project-filter="${text(filter.value)}" aria-pressed="${index === 0}">${text(filter.label)}</button>`).join("")}
       </div>
       <div class="grid g3">${data.projects.items.map((item, index) => `
-        <article class="card reveal project-card" data-project-category="${text(item.category)}">
+        <article class="card reveal project-card${item.featured ? " project-featured" : ""}" data-project-category="${text(item.category)}">
           ${item.images
             ? `<div class="thumb investment-thumb" role="group" aria-label="${text(item.title)}">${item.images.map(image => `<img src="${text(image.src)}" alt="${text(image.alt)}" loading="lazy">`).join("")}</div>`
             : `<div class="thumb project-thumb project-thumb-${index + 1}${item.imageFit === "contain" ? " project-thumb-contain" : ""}${item.imageLayout === "wide" ? " project-thumb-wide" : ""}"><img src="${text(item.image)}" alt="${text(item.imageAlt)}" loading="lazy"></div>`}
@@ -245,7 +256,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.addEventListener("keydown", event => {
     if (event.key !== "Escape") return;
     const activeDialog = $('dialog[open]');
-    if (activeDialog && activeDialog.id === "lb") {
+    if (activeDialog) {
       event.preventDefault();
       activeDialog.close();
       return;
@@ -277,6 +288,27 @@ document.addEventListener("DOMContentLoaded", () => {
         card.style.setProperty("--tilt-x", "0deg");
         card.style.setProperty("--tilt-y", "0deg");
       });
+    });
+
+    $$(".magnetic").forEach(button => {
+      button.addEventListener("pointermove", event => {
+        const bounds = button.getBoundingClientRect();
+        const x = (event.clientX - bounds.left - bounds.width / 2) / bounds.width;
+        const y = (event.clientY - bounds.top - bounds.height / 2) / bounds.height;
+        button.style.setProperty("--magnetic-x", `${(x * 7).toFixed(2)}px`);
+        button.style.setProperty("--magnetic-y", `${(y * 5).toFixed(2)}px`);
+      });
+      button.addEventListener("pointerleave", () => {
+        button.style.setProperty("--magnetic-x", "0px");
+        button.style.setProperty("--magnetic-y", "0px");
+      });
+    });
+
+    const hero = $("#home");
+    hero.addEventListener("pointermove", event => {
+      const bounds = hero.getBoundingClientRect();
+      hero.style.setProperty("--pointer-x", `${event.clientX - bounds.left}px`);
+      hero.style.setProperty("--pointer-y", `${event.clientY - bounds.top}px`);
     });
   }
 

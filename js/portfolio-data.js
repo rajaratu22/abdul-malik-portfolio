@@ -14,6 +14,9 @@ window.PORTFOLIO_DATA = {
     name: "Abdul Malik",
     roles: ["Mahasiswa Teknologi Informasi", "Web & IoT Enthusiast", "Wirausaha"],
     tagline: "Belajar, Berkarya, dan Bertumbuh Lewat Teknologi",
+    heroHeadline: "Building Digital Experiences That Make an Impact.",
+    heroSubheadline: "I'm a passionate Information Technology student, developer, and digital innovator who transforms ideas into functional digital solutions.",
+    availability: "Available for Projects",
     introduction: "Saya mahasiswa Teknologi Informasi Universitas Annuqayah yang senang mengeksplorasi web, IoT, dan robotika. Di luar teknologi, saya juga terlibat dalam usaha distribusi LPG, ritel, dan pengiriman tembakau Madura.",
     heroImage: "assets/images/hero-portrait.jpg",
     aboutImage: "assets/images/about-portrait.png",
@@ -64,6 +67,7 @@ window.PORTFOLIO_DATA = {
       {
         title: "Robot MALIK",
         category: "iot",
+        featured: true,
         image: "assets/images/robot-malik.jpg",
         imageAlt: "Prototipe Robot MALIK berbasis ESP32",
         description: "Pengembangan robot mini berbasis ESP32 dengan konsep integrasi teknologi, sensor, kamera, dan kecerdasan buatan.",
@@ -82,6 +86,7 @@ window.PORTFOLIO_DATA = {
       {
         title: "MADURAGO — Pemesanan & Pengantaran",
         category: "web",
+        featured: true,
         image: "assets/images/madurago-home.jpg",
         imageAlt: "Tangkapan layar halaman beranda MADURAGO",
         imageLayout: "wide",
