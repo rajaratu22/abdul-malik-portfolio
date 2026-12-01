@@ -62,6 +62,24 @@ window.PORTFOLIO_DATA = {
     ],
     items: [
       {
+        title: "Robot MALIK",
+        category: "iot",
+        image: "assets/images/robot-malik.jpg",
+        imageAlt: "Prototipe Robot MALIK berbasis ESP32",
+        description: "Pengembangan robot mini berbasis ESP32 dengan konsep integrasi teknologi, sensor, kamera, dan kecerdasan buatan.",
+        tags: ["ESP32", "Sensor", "Kamera", "AI"],
+        detail: "Eksplorasi prototipe robot mini dengan ESP32 serta sensor, kamera, dan konsep kecerdasan buatan. Fokusnya pada pengenalan integrasi perangkat dan sistem."
+      },
+      {
+        title: "Smart River Cleaner",
+        category: "robotics",
+        image: "assets/images/smart-river-cleaner.jpg",
+        imageAlt: "Prototipe Smart River Cleaner",
+        description: "Pengembangan prototipe sistem atau robot pembersih sungai untuk membantu mengatasi permasalahan sampah di lingkungan perairan.",
+        tags: ["Prototipe", "Robotika", "Lingkungan"],
+        detail: "Konsep prototipe robot atau sistem untuk membantu mengangkat sampah dari area sungai. Proyek ini mengeksplorasi teknologi yang berorientasi pada permasalahan lingkungan."
+      },
+      {
         title: "MADURAGO — Pemesanan & Pengantaran",
         category: "web",
         image: "assets/images/madurago-home.jpg",
@@ -107,24 +125,6 @@ window.PORTFOLIO_DATA = {
             label: "Masuk akun pemesan"
           }
         ]
-      },
-      {
-        title: "Robot MALIK",
-        category: "iot",
-        image: "assets/images/robot-malik.jpg",
-        imageAlt: "Prototipe Robot MALIK berbasis ESP32",
-        description: "Pengembangan robot mini berbasis ESP32 dengan konsep integrasi teknologi, sensor, kamera, dan kecerdasan buatan.",
-        tags: ["ESP32", "Sensor", "Kamera", "AI"],
-        detail: "Eksplorasi prototipe robot mini dengan ESP32 serta sensor, kamera, dan konsep kecerdasan buatan. Fokusnya pada pengenalan integrasi perangkat dan sistem."
-      },
-      {
-        title: "Smart River Cleaner",
-        category: "robotics",
-        image: "assets/images/smart-river-cleaner.jpg",
-        imageAlt: "Prototipe Smart River Cleaner",
-        description: "Pengembangan prototipe sistem atau robot pembersih sungai untuk membantu mengatasi permasalahan sampah di lingkungan perairan.",
-        tags: ["Prototipe", "Robotika", "Lingkungan"],
-        detail: "Konsep prototipe robot atau sistem untuk membantu mengangkat sampah dari area sungai. Proyek ini mengeksplorasi teknologi yang berorientasi pada permasalahan lingkungan."
       },
       {
         title: "Analisis Saham & Aset Digital",
